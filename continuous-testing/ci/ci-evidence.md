@@ -2,14 +2,14 @@
 
 ## 1. 结论
 
-- 远程 GitHub Actions **已执行并通过/按预期拦截**：私有仓库 `https://github.com/huyuner/online-registration-continuous-testing`，分支 `main`，工作流 `Registration continuous testing quality gate`（`.github/workflows/quality.yml`）。
+- 远程 GitHub Actions **已执行并通过/按预期拦截**：公开仓库 `https://github.com/huyuner/online-registration-continuous-testing`，分支 `main`，工作流 `Registration continuous testing quality gate`（`.github/workflows/quality.yml`）。
 - 手工触发支持 `ct_variant=baseline/seeded/repaired`；push/PR 默认 `baseline`。
 - 远程连续三轮结果：baseline **成功**（9/9，门禁通过）、seeded **失败（预期）**（5/9，4 失败，门禁拒绝，exit 1）、repaired **成功**（9/9，门禁通过）；每轮都上传了 `continuous-testing-evidence` 附件，日志与附件已保存至 `continuous-testing/evidence/logs/`、`continuous-testing/evidence/ci-remote/`。
 - 流水线只做依赖安装、MySQL 初始化、测试、门禁与证据上传，**没有自动部署**；自动通过不等于生产发布授权。
 
 ## 2. 远程 GitHub Actions 运行记录
 
-仓库：`https://github.com/huyuner/online-registration-continuous-testing`（**私有仓库**，如需教师核验可临时邀请或改公开）
+仓库：`https://github.com/huyuner/online-registration-continuous-testing`（**公开仓库**，教师可直接打开链接核验；运行列表截图见 `evidence/screenshots/github-actions-runs.png`）
 
 | 轮次/说明 | 触发方式 | 提交 | Run ID | 运行 URL | 结果 | 附件 |
 |---|---|---|---|---|---|---|

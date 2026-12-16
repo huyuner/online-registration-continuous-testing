@@ -53,4 +53,4 @@ Windows Git Bash 下可用 `CT_VARIANT=seeded node continuous-testing/scripts/ct
 - **执行隔离**：`CT_MODE=1` 时 Playwright `reuseExistingServer=false`、`retries=0`、`workers=1`；`ct-verify` 通过 `CT_VARIANT` 启动自己的服务；每例前用管理员 `/api/admin/reset` 复位班次，必要时 `npm run seed`。
 - **必测清单**：`e2e/required-cases.json` 共 9 项（TC_STU_01～TC_STU_07、TC_LOC_01、TC_LOC_02）；新增/修改用例须同步更新清单，否则门禁拒绝。
 - **测试数据**：全部为构造数据（如 `13800000001`、`12000000000`、`A`），不含真实个人信息。
-- **远程 CI**：已执行（私有仓库 `https://github.com/huyuner/online-registration-continuous-testing`）；支持 `workflow_dispatch` 选择 `ct_variant=baseline/seeded/repaired`。远程运行编号、提交号、结果与附件见 `ci/ci-evidence.md`。
+- **远程 CI**：已执行（公开仓库 `https://github.com/huyuner/online-registration-continuous-testing`）；支持 `workflow_dispatch` 选择 `ct_variant=baseline/seeded/repaired`。远程运行编号、提交号、结果与附件见 `ci/ci-evidence.md`。
