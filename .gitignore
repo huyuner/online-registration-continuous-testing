@@ -1,0 +1,10 @@
+# dependencies
+node_modules/
+e2e/node_modules/
+
+# large local performance outputs
+perf/results/
+
+# generated Playwright outputs (archived under continuous-testing/evidence/runs)
+e2e/test-results/
+e2e/playwright-report/

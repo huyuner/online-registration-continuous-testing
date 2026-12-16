@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本地化时间组件 · 在线报名系统</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+    body { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; background: #f3f7fb; color: #173a53; }
+    .l10n-wrap { width: 100%; max-width: 420px; margin: 0 auto; padding: 18px 16px 28px; }
+    .l10n-card { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 16px; box-shadow: 0 6px 18px rgba(23,58,83,.06); }
+    h1 { margin: 0 0 4px; font-size: 20px; line-height: 1.35; }
+    .sub { margin: 0 0 14px; font-size: 12.5px; color: #6b7f92; line-height: 1.65; }
+    .utc-box { background: #eef4fb; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #2f4f6b; word-break: break-all; margin-bottom: 14px; }
+    .time-row { border: 1px solid #e3ebf3; border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+    .time-row .city { font-size: 12px; color: #6b7f92; display: block; margin-bottom: 4px; }
+    .time-row .time { font-size: 20px; font-weight: 700; color: #173a53; font-variant-numeric: tabular-nums; word-break: break-word; }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .actions button { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #2e75b6;
+                     background: #2e75b6; color: #fff; font-size: 14px; line-height: 1.45; cursor: pointer; white-space: normal; }
+    .actions button.secondary { background: #fff; color: #2e75b6; }
+    .note { margin: 12px 0 0; font-size: 11.5px; color: #7c8ba1; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="l10n-wrap">
+    <section class="l10n-card">
+      <h1 id="pageTitle">本地化时间显示</h1>
+      <p class="sub" id="pageSub">同一个 UTC 时刻在上海与纽约的显示；用于验证 locale、timezone 与 390px 窄视口布局。</p>
+      <div class="utc-box"><span id="utcLabel">UTC 基准：</span><strong data-testid="utc">2026-06-01T00:30:00Z</strong></div>
+      <div class="time-row">
+        <span class="city" id="shLabel">上海（Asia/Shanghai，zh-CN）</span>
+        <span class="time" data-testid="shanghai-time" id="shanghaiTime">—</span>
+      </div>
+      <div class="time-row">
+        <span class="city" id="nyLabel">纽约（America/New_York，en-US）</span>
+        <span class="time" data-testid="newyork-time" id="newyorkTime">—</span>
+      </div>
+      <div class="actions">
+        <button type="button" id="btnZh" data-testid="lang-zh">切换到中文显示（中文长按钮文本）</button>
+        <button type="button" id="btnEn" class="secondary" data-testid="lang-en">Switch to English display (long button label)</button>
+      </div>
+      <p class="note" id="note">时区由 Intl.DateTimeFormat 按固定 IANA 时区计算；纽约 2026-05-31 处于夏令时（EDT，UTC-4）。</p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      const UTC_ISO = '2026-06-01T00:30:00Z';
+
+      function parts(date, locale, timeZone) {
+        const formatter = new Intl.DateTimeFormat(locale, {
+          timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        });
+        const map = {};
+        for (const part of formatter.formatToParts(date)) map[part.type] = part.value;
+        return map;
+      }
+
+      function formatShanghai(date) {
+        const p = parts(date, 'zh-CN', 'Asia/Shanghai');
+        return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+      }
+
+      function formatNewYork(date) {
+        const p = parts(date, 'en-US', 'America/New_York');
+        return `${p.month}/${p.day}/${p.year} ${p.hour}:${p.minute}`;
+      }
+
+      const date = new Date(UTC_ISO);
+      const shText = formatShanghai(date);
+      const nyText = formatNewYork(date);
+
+      function render(lang) {
+        const zh = lang === 'zh-CN';
+        document.documentElement.lang = lang;
+        document.title = zh ? '本地化时间组件 · 在线报名系统' : 'Localization Time Component · Registration System';
+        document.getElementById('pageTitle').textContent = zh ? '本地化时间显示' : 'Localized Time Display';
+        document.getElementById('pageSub').textContent = zh
+          ? '同一个 UTC 时刻在上海与纽约的显示；用于验证 locale、timezone 与 390px 窄视口布局。'
+          : 'The same UTC instant shown in Shanghai and New York; verifies locale, timezone and 390px layout.';
+        document.getElementById('utcLabel').textContent = zh ? 'UTC 基准：' : 'UTC reference: ';
+        document.getElementById('note').textContent = zh
+          ? '时区由 Intl.DateTimeFormat 按固定 IANA 时区计算；纽约 2026-05-31 处于夏令时（EDT，UTC-4）。'
+          : 'Time zones are computed with Intl.DateTimeFormat using fixed IANA zones; New York is in daylight saving time (EDT, UTC-4) on 2026-05-31.';
+        document.getElementById('shLabel').textContent = zh ? '上海（Asia/Shanghai，zh-CN）' : 'Shanghai (Asia/Shanghai, zh-CN)';
+        document.getElementById('nyLabel').textContent = zh ? '纽约（America/New_York，en-US）' : 'New York (America/New_York, en-US)';
+        document.getElementById('shanghaiTime').textContent = shText;
+        document.getElementById('newyorkTime').textContent = nyText;
+        document.getElementById('btnZh').textContent = zh ? '当前：中文显示（中文长按钮文本）' : '切换到中文显示（中文长按钮文本）';
+        document.getElementById('btnEn').textContent = zh ? 'Switch to English display (long button label)' : 'Current: English display (long button label)';
+        document.body.dataset.lang = lang;
+      }
+
+      const initial = new URLSearchParams(location.search).get('lang') === 'en-US' ? 'en-US' : 'zh-CN';
+      render(initial);
+      document.getElementById('btnZh').addEventListener('click', () => render('zh-CN'));
+      document.getElementById('btnEn').addEventListener('click', () => render('en-US'));
+    })();
+  </script>
+</body>
+</html>

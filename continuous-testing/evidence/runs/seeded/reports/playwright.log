@@ -1,0 +1,178 @@
+[WebServer] ==============================================
+[WebServer]   在线培训报名系统 V2.3.0
+[WebServer]   本机访问：http://localhost:3000
+[WebServer]   数据库：online_registration @ 127.0.0.1:3306
+[WebServer]   演示学生：student001 / 123456
+[WebServer]   教师：teacher001 / 123456（王老师，C101）
+[WebServer]   管理员：admin / admin123
+[WebServer] ==============================================
+[init] 仅重置数据，保留现有表结构…
+[init] 正在写入初始数据…
+[init] 完成： {"users":42,"courses":8,"classes":12,"enrollments":98}
+[init] 演示账号：student001 / 123456；教师：teacher001 / 123456；管理员：admin / admin123
+
+Running 9 tests using 1 worker
+
+  ok 1 [chromium] › tests\10-continuous.spec.ts:15:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_01 [UI][REQ-09] 报名成功页手机号脱敏且源码不含完整手机号 (820ms)
+  ok 2 [chromium] › tests\10-continuous.spec.ts:34:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_02 [HTTP][REQ-09] 成功响应与学生“我的报名”脱敏，管理员保持原值 (91ms)
+  x  3 [chromium] › tests\10-continuous.spec.ts:62:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_03 [UI][REQ-02] 注册页拒绝 12 开头手机号 (8.6s)
+  x  4 [chromium] › tests\10-continuous.spec.ts:75:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_04 [HTTP][REQ-01] 注册接口拒绝 1 字姓名 (102ms)
+  x  5 [chromium] › tests\10-continuous.spec.ts:91:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_05 [HTTP][REQ-02] 注册接口拒绝 12 开头手机号 (95ms)
+  x  6 [chromium] › tests\10-continuous.spec.ts:106:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_06 [UI][REQ-01] 注册页拒绝 1 字姓名 (8.6s)
+  ok 7 [chromium] › tests\10-continuous.spec.ts:118:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_07 [UI][REQ-06] 未同意报名须知时不能提交报名 (725ms)
+  ok 8 [chromium] › tests\11-localization.spec.ts:11:7 › REQ-08 本地化组件 › TC_LOC_01 [UI][REQ-08] zh-CN / Asia/Shanghai 390px 显示与布局 (292ms)
+  ok 9 [chromium] › tests\11-localization.spec.ts:35:7 › REQ-08 本地化组件 › TC_LOC_02 [UI][REQ-08] en-US / America/New_York 390px 显示与布局 (294ms)
+
+
+  1) [chromium] › tests\10-continuous.spec.ts:62:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_03 [UI][REQ-02] 注册页拒绝 12 开头手机号 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#registerAlert')
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('#registerAlert') with timeout 8000ms
+      - waiting for locator('#registerAlert')
+        - locator resolved to <div hidden="" class="form-alert" id="registerAlert"></div>
+        - unexpected value "hidden"
+        - waiting for "http://127.0.0.1:3000/courses.html" navigation to finish...
+        - navigated to "http://127.0.0.1:3000/courses.html"
+
+
+       at ..\pages\RegistrationPage.ts:32
+
+      30 |
+      31 |   async expectError(text: string) {
+    > 32 |     await expect(this.page.locator('#registerAlert')).toBeVisible();
+         |                                                       ^
+      33 |     await expect(this.page.locator('#registerAlert')).toContainText(text);
+      34 |   }
+      35 | }
+        at RegistrationPage.expectError (D:\虚拟C盘\软件质量与测试\在线报名系统11.25_实验九十\在线报名系统11.25\e2e\pages\RegistrationPage.ts:32:55)
+        at D:\虚拟C盘\软件质量与测试\在线报名系统11.25_实验九十\在线报名系统11.25\e2e\tests\10-continuous.spec.ts:71:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-e7822-03-UI-REQ-02-注册页拒绝-12-开头手机号-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-e7822-03-UI-REQ-02-注册页拒绝-12-开头手机号-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\10-continuous-第十四至十六讲：持续测试-e7822-03-UI-REQ-02-注册页拒绝-12-开头手机号-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-e7822-03-UI-REQ-02-注册页拒绝-12-开头手机号-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\10-continuous-第十四至十六讲：持续测试-e7822-03-UI-REQ-02-注册页拒绝-12-开头手机号-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\10-continuous.spec.ts:75:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_04 [HTTP][REQ-01] 注册接口拒绝 1 字姓名 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      84 |       },
+      85 |     });
+    > 86 |     expect(response.status()).toBe(400);
+         |                               ^
+      87 |     const body = await response.json();
+      88 |     expect(body.code).toBe('VALIDATION_ERROR');
+      89 |   });
+        at D:\虚拟C盘\软件质量与测试\在线报名系统11.25_实验九十\在线报名系统11.25\e2e\tests\10-continuous.spec.ts:86:31
+
+    Error Context: test-results\10-continuous-第十四至十六讲：持续测试-9c3f8-04-HTTP-REQ-01-注册接口拒绝-1-字姓名-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-9c3f8-04-HTTP-REQ-01-注册接口拒绝-1-字姓名-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\10-continuous-第十四至十六讲：持续测试-9c3f8-04-HTTP-REQ-01-注册接口拒绝-1-字姓名-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\10-continuous.spec.ts:91:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_05 [HTTP][REQ-02] 注册接口拒绝 12 开头手机号 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+       99 |       },
+      100 |     });
+    > 101 |     expect(response.status()).toBe(400);
+          |                               ^
+      102 |     const body = await response.json();
+      103 |     expect(body.code).toBe('VALIDATION_ERROR');
+      104 |   });
+        at D:\虚拟C盘\软件质量与测试\在线报名系统11.25_实验九十\在线报名系统11.25\e2e\tests\10-continuous.spec.ts:101:31
+
+    Error Context: test-results\10-continuous-第十四至十六讲：持续测试-f7e80-HTTP-REQ-02-注册接口拒绝-12-开头手机号-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-f7e80-HTTP-REQ-02-注册接口拒绝-12-开头手机号-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\10-continuous-第十四至十六讲：持续测试-f7e80-HTTP-REQ-02-注册接口拒绝-12-开头手机号-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\10-continuous.spec.ts:106:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_06 [UI][REQ-01] 注册页拒绝 1 字姓名 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#registerAlert')
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('#registerAlert') with timeout 8000ms
+      - waiting for locator('#registerAlert')
+        - locator resolved to <div hidden="" class="form-alert" id="registerAlert"></div>
+        - unexpected value "hidden"
+
+
+       at ..\pages\RegistrationPage.ts:32
+
+      30 |
+      31 |   async expectError(text: string) {
+    > 32 |     await expect(this.page.locator('#registerAlert')).toBeVisible();
+         |                                                       ^
+      33 |     await expect(this.page.locator('#registerAlert')).toContainText(text);
+      34 |   }
+      35 | }
+        at RegistrationPage.expectError (D:\虚拟C盘\软件质量与测试\在线报名系统11.25_实验九十\在线报名系统11.25\e2e\pages\RegistrationPage.ts:32:55)
+        at D:\虚拟C盘\软件质量与测试\在线报名系统11.25_实验九十\在线报名系统11.25\e2e\tests\10-continuous.spec.ts:115:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-4810f-TU-06-UI-REQ-01-注册页拒绝-1-字姓名-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-4810f-TU-06-UI-REQ-01-注册页拒绝-1-字姓名-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\10-continuous-第十四至十六讲：持续测试-4810f-TU-06-UI-REQ-01-注册页拒绝-1-字姓名-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\10-continuous-第十四至十六讲：持续测试-4810f-TU-06-UI-REQ-01-注册页拒绝-1-字姓名-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\10-continuous-第十四至十六讲：持续测试-4810f-TU-06-UI-REQ-01-注册页拒绝-1-字姓名-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › tests\10-continuous.spec.ts:62:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_03 [UI][REQ-02] 注册页拒绝 12 开头手机号 
+    [chromium] › tests\10-continuous.spec.ts:75:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_04 [HTTP][REQ-01] 注册接口拒绝 1 字姓名 
+    [chromium] › tests\10-continuous.spec.ts:91:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_05 [HTTP][REQ-02] 注册接口拒绝 12 开头手机号 
+    [chromium] › tests\10-continuous.spec.ts:106:7 › 第十四至十六讲：持续测试新增用例 › TC_STU_06 [UI][REQ-01] 注册页拒绝 1 字姓名 
+  5 passed (24.3s)

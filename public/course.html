@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程详情 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/courses.html">课程中心</a>
+      <span>/</span>
+      <span id="crumbTitle">课程详情</span>
+    </nav>
+
+    <section class="course-detail-head card" id="courseHead">
+      <div class="course-detail-main">
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+      </div>
+    </section>
+
+    <div class="detail-layout">
+      <section class="class-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">班次安排</p>
+            <h2>选择适合你的上课时间</h2>
+          </div>
+          <span class="muted" id="classCount"></span>
+        </div>
+        <div class="class-list" id="classList"></div>
+        <div class="empty-state" id="classEmpty" hidden>
+          <div class="empty-icon">!</div>
+          <h3>该课程暂未安排班次</h3>
+          <p>请稍后再来，或选择其他课程。</p>
+          <a class="btn-ghost" href="/courses.html">返回课程中心</a>
+        </div>
+      </section>
+
+      <aside class="enroll-aside">
+        <div class="card enroll-card" id="enrollCard">
+          <div class="aside-empty">
+            <div class="aside-empty-icon">→</div>
+            <h3>从左侧选择一个班次</h3>
+            <p>选择有余量的班次后，在这里确认姓名、手机号与年龄并提交报名。</p>
+          </div>
+        </div>
+        <div class="rules-card">
+          <h4>报名校验规则</h4>
+          <ul>
+            <li>手机号必须为 11 位数字</li>
+            <li>年龄范围 16–60 岁</li>
+            <li>班次满员后不可报名</li>
+            <li>同一手机号不可重复报名同一班次</li>
+            <li>已报名班次时间不能重叠</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">在线培训报名系统 V2.3.0 · 数据存储于 MySQL</footer>
+
+  <script src="/app.js"></script>
+  <script>
+    const courseId = Number(App.queryParam('id'));
+    const enrollCard = document.getElementById('enrollCard');
+    let currentUser = null;
+    let courseData = null;
+    let selectedClassId = null;
+
+    function renderCourseHead(course, classes) {
+      document.getElementById('crumbTitle').textContent = course.title;
+      document.title = `${course.title} · 在线培训报名系统`;
+
+      const totalRemaining = classes.reduce((sum, item) => sum + Math.max(0, item.remaining), 0);
+      const openCount = classes.filter((item) => item.status === 'open').length;
+
+      document.getElementById('courseHead').innerHTML = `
+        <div class="course-detail-main">
+          <div class="course-card-head">
+            <span class="course-code">${App.escapeHtml(course.course_code)}</span>
+            <span class="badge ${totalRemaining > 0 ? 'badge-success' : 'badge-danger'}">
+              ${totalRemaining > 0 ? '可报名' : '全部班次已满'}
+            </span>
+            <span class="badge badge-muted">${App.escapeHtml(course.category || '通用')}</span>
+          </div>
+          <h1>${App.escapeHtml(course.title)}</h1>
+          <p class="course-detail-desc">${App.escapeHtml(course.description || '暂无课程简介')}</p>
+          <div class="course-tags">
+            <span class="tag">授课教师 ${App.escapeHtml(course.teacher)}</span>
+            <span class="tag">${course.credits} 学分</span>
+            <span class="tag">课程编号 ${App.escapeHtml(course.course_code)}</span>
+          </div>
+        </div>
+        <div class="course-detail-stats">
+          <div class="detail-stat"><strong>${classes.length}</strong><span>全部班次</span></div>
+          <div class="detail-stat"><strong>${openCount}</strong><span>开放班次</span></div>
+          <div class="detail-stat"><strong>${totalRemaining}</strong><span>剩余名额</span></div>
+        </div>
+      `;
+    }
+
+    function classActionText(cls) {
+      if (cls.enrollment.eligible) return '选择此班次';
+      return {
+        CLASS_FULL: '已满员',
+        DUPLICATE: '已报名',
+        TIME_CONFLICT: '时间冲突',
+        CLASS_CLOSED: '已关闭',
+        COURSE_CLOSED: '课程已关闭'
+      }[cls.enrollment.code] || '不可报名';
+    }
+
+    function renderClasses(classes) {
+      const mount = document.getElementById('classList');
+      document.getElementById('classCount').textContent = `共 ${classes.length} 个班次`;
+      document.getElementById('classEmpty').hidden = classes.length > 0;
+
+      mount.innerHTML = classes.map((cls) => {
+        const percent = Math.min(100, Math.round((cls.booked / cls.capacity) * 100));
+        const eligible = cls.enrollment.eligible && currentUser.role === 'student';
+        const selected = Number(selectedClassId) === Number(cls.id);
+        return `
+          <article class="class-card ${eligible ? '' : 'class-card-disabled'} ${selected ? 'selected' : ''}" data-class-id="${cls.id}">
+            <div class="class-card-main">
+              <div class="class-card-title">
+                <h3>${App.escapeHtml(cls.name)}</h3>
+                <span class="class-code-inline">${App.escapeHtml(cls.class_code)}</span>
+                <span class="badge ${cls.remaining > 0 ? 'badge-success' : 'badge-danger'}">
+                  ${cls.remaining > 0 ? `余 ${cls.remaining} / ${cls.capacity}` : '已满员'}
+                </span>
+              </div>
+              <div class="class-meta">
+                <span class="meta-item"><span class="meta-label">时间</span>${cls.weekdayText} ${cls.startTime}–${cls.endTime}</span>
+                <span class="meta-item"><span class="meta-label">地点</span>${App.escapeHtml(cls.location)}</span>
+                <span class="meta-item"><span class="meta-label">学期</span>${App.escapeHtml(cls.semester || '—')}</span>
+              </div>
+              <div class="mini-progress ${percent >= 100 ? 'full' : ''}"><span style="width:${percent}%"></span></div>
+              <p class="class-reason ${cls.enrollment.eligible ? 'ok' : ''}">${App.escapeHtml(cls.enrollment.reason)}</p>
+            </div>
+            <button type="button" class="btn-primary btn-small select-class" data-class-id="${cls.id}" ${eligible ? '' : 'disabled'}>
+              ${classActionText(cls)}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      mount.querySelectorAll('.select-class').forEach((button) => {
+        button.addEventListener('click', () => {
+          const cls = classes.find((item) => Number(item.id) === Number(button.dataset.classId));
+          if (cls) openEnrollForm(cls);
+        });
+      });
+    }
+
+    function openEnrollForm(cls) {
+      selectedClassId = cls.id;
+      renderClasses(courseData.classes);
+
+      enrollCard.innerHTML = `
+        <div class="enroll-head">
+          <p class="eyebrow">报名确认</p>
+          <h2>${App.escapeHtml(courseData.course.title)}</h2>
+          <div class="enroll-class-chip">
+            ${App.escapeHtml(cls.class_code)} · ${App.escapeHtml(cls.name)}
+            <span>${cls.weekdayText} ${cls.startTime}–${cls.endTime}</span>
+          </div>
+          <p class="enroll-location">${App.escapeHtml(cls.location)} · 剩余 ${cls.remaining} 个名额</p>
+        </div>
+        <form id="enrollForm" novalidate>
+          <div class="field">
+            <label for="enrollName">姓名</label>
+            <input id="enrollName" value="${App.escapeHtml(currentUser.name)}" readonly class="input-readonly" />
+            <small class="field-hint">姓名来自账号信息，不可修改</small>
+          </div>
+          <div class="field">
+            <label for="enrollPhone">手机号</label>
+            <input id="enrollPhone" inputmode="numeric" maxlength="11" value="${App.escapeHtml(currentUser.phone || '')}" placeholder="11 位数字" />
+          </div>
+          <div class="field">
+            <label for="enrollAge">年龄</label>
+            <input id="enrollAge" type="number" min="16" max="60" value="${currentUser.age ?? ''}" placeholder="16–60" />
+          </div>
+          <div class="field">
+            <label class="agree-check" for="enrollAgree">
+              <input type="checkbox" id="enrollAgree" />
+              <span>我已阅读并同意《报名须知》</span>
+            </label>
+          </div>
+          <div class="form-alert" id="enrollAlert" hidden></div>
+          <button type="submit" class="btn-primary btn-block" id="enrollButton">提交报名</button>
+          <p class="form-note">提交后系统会锁定班次名额并生成唯一报名号，成功后可在“我的报名”查看。</p>
+        </form>
+      `;
+
+      document.getElementById('enrollForm').addEventListener('submit', submitEnrollment);
+      enrollCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function showEnrollError(message) {
+      const alertBox = document.getElementById('enrollAlert');
+      if (!alertBox) return;
+      alertBox.hidden = false;
+      alertBox.textContent = message;
+    }
+
+    async function submitEnrollment(event) {
+      event.preventDefault();
+      const phone = document.getElementById('enrollPhone').value.trim();
+      const ageText = document.getElementById('enrollAge').value.trim();
+      const age = Number(ageText);
+      const agreed = document.getElementById('enrollAgree').checked;
+      const button = document.getElementById('enrollButton');
+      const seeded = window.__ctVariant === 'seeded';
+      const phonePattern = seeded ? /^1\d{10}$/ : /^1[3-9]\d{9}$/;
+
+      if (!agreed) {
+        showEnrollError('请先同意报名须知');
+        return;
+      }
+      if (!phonePattern.test(phone)) {
+        showEnrollError('手机号必须为 1 开头的 11 位数字');
+        return;
+      }
+      if (!Number.isInteger(age) || age < 16 || age > 60) {
+        showEnrollError('年龄必须为 16–60 岁的整数');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = '提交中…';
+      try {
+        const data = await App.api('/api/enrollments', {
+          method: 'POST',
+          body: { classId: selectedClassId, phone, age, agreed }
+        });
+        showSuccess(data);
+        App.toast('报名成功，已生成报名号');
+        await loadCourse();
+      } catch (error) {
+        showEnrollError(error.message);
+        await loadCourse();
+        if (error.code === 'CLASS_FULL' || error.code === 'DUPLICATE' || error.code === 'TIME_CONFLICT') {
+          App.toast(error.message, 'error');
+        }
+      } finally {
+        button.disabled = false;
+        button.textContent = '提交报名';
+      }
+    }
+
+    function showSuccess(data) {
+      selectedClassId = null;
+      enrollCard.innerHTML = `
+        <div class="enroll-success">
+          <div class="success-mark">✓</div>
+          <h2>报名成功</h2>
+          <p class="success-sub">名额已锁定，请保存报名号。</p>
+          <div class="reg-no-box">
+            <small>报名号</small>
+            <strong id="regNoText">${App.escapeHtml(data.regNo)}</strong>
+            <button type="button" class="btn-ghost btn-small" id="copyRegNo">复制</button>
+          </div>
+          <dl class="success-list">
+            <div><dt>课程</dt><dd>${App.escapeHtml(data.courseTitle)}</dd></div>
+            <div><dt>班次</dt><dd>${App.escapeHtml(data.className)}（${App.escapeHtml(data.classCode)}）</dd></div>
+            <div><dt>时间</dt><dd>${data.weekdayText} ${data.startTime}–${data.endTime}</dd></div>
+            <div><dt>地点</dt><dd>${App.escapeHtml(data.location)}</dd></div>
+            <div><dt>剩余名额</dt><dd>${data.remaining} / ${data.capacity}</dd></div>
+          </dl>
+          <div class="sms-preview">
+            <div class="sms-head"><span>短信通知</span><small>${App.escapeHtml(data.phoneMasked || '')}</small></div>
+            <p>${App.escapeHtml(data.notification)}</p>
+          </div>
+          <div class="success-actions">
+            <a class="btn-primary" href="/my.html">查看我的报名</a>
+            <button type="button" class="btn-ghost" id="selectAgain">继续选班次</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copyRegNo').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(data.regNo);
+          App.toast('报名号已复制');
+        } catch {
+          App.toast('复制失败，请手动记录', 'error');
+        }
+      });
+
+      document.getElementById('selectAgain').addEventListener('click', () => {
+        enrollCard.innerHTML = `
+          <div class="aside-empty">
+            <div class="aside-empty-icon">→</div>
+            <h3>从左侧选择一个班次</h3>
+            <p>选择有余量的班次后，在这里确认姓名、手机号与年龄并提交报名。</p>
+          </div>
+        `;
+      });
+    }
+
+    function showAdminAside() {
+      enrollCard.innerHTML = `
+        <div class="aside-empty">
+          <div class="aside-empty-icon">A</div>
+          <h3>管理员预览模式</h3>
+          <p>管理员账号不能代替学生报名。请使用学生账号体验“选择班次—填写信息—提交报名”的完整流程。</p>
+          <a class="btn-ghost" href="/admin.html">返回管理后台</a>
+        </div>
+      `;
+    }
+
+    async function loadCourse() {
+      const data = await App.api('/api/courses/' + courseId);
+      courseData = data;
+      renderCourseHead(data.course, data.classes);
+      renderClasses(data.classes);
+    }
+
+    (async function init() {
+      if (!Number.isInteger(courseId) || courseId <= 0) {
+        location.replace('/courses.html');
+        return;
+      }
+
+      currentUser = await App.requireUser();
+      if (!currentUser) return;
+      App.renderHeader(currentUser, 'courses');
+
+      if (currentUser.role === 'admin') showAdminAside();
+
+      try {
+        await loadCourse();
+      } catch (error) {
+        document.getElementById('courseHead').innerHTML = `
+          <div class="empty-state" style="display:block">
+            <div class="empty-icon">!</div>
+            <h3>课程加载失败</h3>
+            <p>${App.escapeHtml(error.message)}</p>
+            <a class="btn-ghost" href="/courses.html">返回课程中心</a>
+          </div>
+        `;
+        document.getElementById('classList').innerHTML = '';
+      }
+    })();
+  </script>
+</body>
+</html>

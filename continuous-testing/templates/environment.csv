@@ -1,0 +1,15 @@
+﻿项目,实际配置,核验方式
+操作系统,Windows 11 家庭中文版 10.0.22631,node os.release() 与 run-info.json
+CPU与内存,Intel Core i7-14650HX；16 GB 内存,系统信息
+Java版本,未使用（本组沿用 Node.js 自建系统，JDK 仅参考包需要）,java -version（未纳入本轮执行链）
+Maven版本,未使用（本组不以 Maven 构建）,mvn -version（未纳入本轮执行链）
+Node版本,v24.15.0,node --version
+npm版本,11.12.1,npm --version
+Playwright版本,1.64.1,npx playwright --version
+浏览器版本,Chromium 156.0.8078.4（Playwright 自带 headless）,chromium.launch().version()
+应用提交或源码摘要,V2.3.0；源码 SHA-256 记录于 reports/run-info.json；非 Git 仓库以文件哈希代替提交号,continuous-testing/evidence/runs/repaired/reports/run-info.json
+数据库,MySQL 5.7.29 InnoDB；online_registration；本机回环 127.0.0.1:3306,lib/db.js 与 config.js
+数据复位,测试前置调用 POST /api/admin/reset 复位班次；必要时 npm run seed（db/init.js）；用例间使用动态学号与构造数据,continuous-testing/scripts/ct-verify.mjs；e2e/tests/helpers/api.ts
+执行并发,workers=1；retries=0；CT_MODE=1 时 webServer 不复用已有 3000 端口服务,e2e/playwright.config.ts；run-info.json
+应用地址,http://127.0.0.1:3000（Node 原生 http 服务）,server.js
+测试账号,student001 / 123456；admin / admin123（仅本机课程演示，数据均为构造数据）,db/seed.js

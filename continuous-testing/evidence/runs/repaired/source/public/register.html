@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">
+          <strong>在线培训报名系统</strong>
+          <small>Online Training Registration</small>
+        </span>
+      </div>
+
+      <p class="eyebrow">创建学生账号</p>
+      <h1>先注册，<br />再选择你的班次。</h1>
+      <p class="auth-sub">
+        注册后即可浏览课程、查看班次余量并提交报名。学号是唯一登录名，
+        手机号与年龄会作为报名时的默认联系方式。
+      </p>
+
+      <div class="auth-rules">
+        <div class="rule-item"><span>学号</span><strong>4–20 位字母、数字或下划线，注册后不可重复</strong></div>
+        <div class="rule-item"><span>手机号</span><strong>1 开头的 11 位数字</strong></div>
+        <div class="rule-item"><span>年龄</span><strong>16–60 岁（含边界）</strong></div>
+        <div class="rule-item"><span>密码</span><strong>至少 6 位，加密存储</strong></div>
+      </div>
+
+      <div class="auth-hero-foot">
+        <span class="pill">一次注册</span>
+        <span class="pill">多课程报名</span>
+        <span class="pill">名额实时校验</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card auth-card-wide">
+        <div class="auth-card-head">
+          <span class="auth-card-badge">学生注册</span>
+          <h2>创建账号</h2>
+          <p>填写真实信息，便于报名与通知</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="studentNo">学号</label>
+              <input id="studentNo" name="studentNo" autocomplete="username" placeholder="例如 student010" required />
+              <small class="field-hint">4–20 位字母、数字或下划线</small>
+            </div>
+            <div class="field">
+              <label for="name">姓名</label>
+              <input id="name" name="name" autocomplete="name" placeholder="例如 张三" required />
+              <small class="field-hint">2–20 个字符</small>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">手机号</label>
+              <input id="phone" name="phone" inputmode="numeric" maxlength="11" placeholder="11 位数字" required />
+              <small class="field-hint">用于接收报名确认通知</small>
+            </div>
+            <div class="field">
+              <label for="age">年龄</label>
+              <input id="age" name="age" type="number" min="16" max="60" placeholder="16–60" required />
+              <small class="field-hint">仅允许 16–60 岁报名</small>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="password">密码</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位" required />
+            </div>
+            <div class="field">
+              <label for="confirmPassword">确认密码</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="再次输入密码" required />
+            </div>
+          </div>
+
+          <div class="form-alert" id="registerAlert" hidden></div>
+          <button type="submit" class="btn-primary btn-block" id="registerButton">注册并登录</button>
+        </form>
+
+        <p class="auth-switch">已有账号？<a href="/index.html">返回登录</a></p>
+      </div>
+      <p class="auth-copyright">软件工程精英班 · 单天成 / 胡松垚 · 2026</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>
+    const form = document.getElementById('registerForm');
+    const alertBox = document.getElementById('registerAlert');
+    const button = document.getElementById('registerButton');
+
+    function showAlert(message) {
+      alertBox.hidden = false;
+      alertBox.textContent = message;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      alertBox.hidden = true;
+
+      const studentNo = document.getElementById('studentNo').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const ageText = document.getElementById('age').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const age = Number(ageText);
+
+      if (!/^[A-Za-z0-9_]{4,20}$/.test(studentNo)) {
+        showAlert('学号需为 4–20 位字母、数字或下划线');
+        return;
+      }
+      const seeded = window.__ctVariant === 'seeded';
+      const nameMin = seeded ? 1 : 2;
+      const phonePattern = seeded ? /^1\d{10}$/ : /^1[3-9]\d{9}$/;
+      if (name.length < nameMin || name.length > 20) {
+        showAlert('姓名需为 2–20 个字符');
+        return;
+      }
+      if (!phonePattern.test(phone)) {
+        showAlert('手机号必须为 1 开头的 11 位数字');
+        return;
+      }
+      if (!Number.isInteger(age) || age < 16 || age > 60) {
+        showAlert('年龄必须为 16–60 岁的整数');
+        return;
+      }
+      if (password.length < 6) {
+        showAlert('密码至少 6 位');
+        return;
+      }
+      if (password !== confirmPassword) {
+        showAlert('两次输入的密码不一致');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = '注册中…';
+      try {
+        await App.api('/api/auth/register', {
+          method: 'POST',
+          body: { studentNo, name, phone, age, password }
+        });
+        location.href = '/courses.html';
+      } catch (error) {
+        showAlert(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = '注册并登录';
+      }
+    });
+  </script>
+</body>
+</html>

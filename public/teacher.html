@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教师工作台 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    .teacher-hero { background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 55%, #eefaf5 100%); }
+    .teacher-course { margin-bottom: 18px; }
+    .teacher-course .card-title-row { align-items: flex-start; }
+    .teacher-course h2 { font-size: 18px; }
+    .teacher-course .course-meta { color: #64748b; font-size: 12.5px; margin-top: 4px; }
+    .roster-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .roster-head h2 { margin: 0; font-size: 18px; }
+    .roster-empty { color: #64748b; font-size: 13px; padding: 18px 0; }
+    .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .status-pill.open { background: #e8f8ef; color: #157347; }
+    .status-pill.closed { background: #f1f5f9; color: #64748b; }
+    .class-actions { display: flex; gap: 8px; white-space: nowrap; }
+    .class-actions .btn-mini { padding: 5px 10px; font-size: 12px; }
+    .table-note { margin: 0 0 8px; color: #64748b; font-size: 12px; }
+  </style>
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <section class="page-hero teacher-hero">
+      <div>
+        <p class="eyebrow">教师工作台</p>
+        <h1 id="teacherTitle">我的课程与班级</h1>
+        <p class="page-sub">查看本人任教课程、班次容量与学生名单，并可导出当前班次名单 CSV。课程与班次维护由管理员完成。</p>
+      </div>
+      <div class="hero-actions">
+        <span class="env-chip">教师权限 · 仅本人课程</span>
+        <button type="button" class="btn-ghost" id="refreshButton">刷新</button>
+      </div>
+    </section>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div id="courseList"></div>
+
+    <section class="card" id="rosterCard" hidden>
+      <div class="roster-head">
+        <div>
+          <h2 id="rosterTitle">班次名单</h2>
+          <p class="table-note" id="rosterMeta"></p>
+        </div>
+        <a class="btn-primary" id="exportLink" href="#" download>导出名单 CSV</a>
+      </div>
+      <div class="table-scroll" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr><th>报名号</th><th>学号</th><th>姓名</th><th>手机号</th><th>年龄</th><th>状态</th><th>报名时间</th></tr>
+          </thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+      <p class="roster-empty" id="rosterEmpty" hidden>该班次暂无已确认报名。</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>
+    (async () => {
+      const user = await App.requireUser('teacher');
+      if (!user) return;
+      App.renderHeader(user, 'teacher');
+      document.getElementById('teacherTitle').textContent = `${user.name}的课程与班级`;
+
+      const esc = App.escapeHtml;
+      const state = { data: null };
+
+      function renderStats(stats) {
+        const cards = [
+          ['我的课程', stats.courses, '门课程'],
+          ['我的班次', stats.classes, '个班次'],
+          ['报名学生', stats.students, '名去重学生'],
+          ['容量使用', `${stats.booked}/${stats.capacity}`, '已报名 / 总容量']
+        ];
+        document.getElementById('statGrid').innerHTML = cards.map(([label, value, sub], i) => `
+          <div class="stat-card">
+            <span class="stat-index">${String(i + 1).padStart(2, '0')}</span>
+            <strong>${esc(value)}</strong>
+            <span class="stat-label">${esc(label)}</span>
+            <small>${esc(sub)}</small>
+          </div>`).join('');
+      }
+
+      function renderCourses(courses) {
+        const mount = document.getElementById('courseList');
+        if (!courses.length) {
+          mount.innerHTML = '<div class="card"><p class="roster-empty">当前账号还没有关联课程，请联系管理员分配。</p></div>';
+          return;
+        }
+        mount.innerHTML = courses.map((course) => `
+          <section class="card teacher-course">
+            <div class="card-title-row">
+              <div>
+                <h2>${esc(course.courseCode)} · ${esc(course.title)}</h2>
+                <p class="course-meta">${esc(course.category || '未分类')} · ${esc(course.credits)} 学分 · 课程状态：${course.status === 'open' ? '开放' : '已关闭'}</p>
+              </div>
+              <span class="muted">${course.classes.length} 个班次</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>班次</th><th>名称</th><th>时间</th><th>地点</th><th>容量</th><th>已报名</th><th>余量</th><th>状态</th><th>操作</th></tr>
+                </thead>
+                <tbody>
+                  ${course.classes.length ? course.classes.map((cls) => `
+                    <tr>
+                      <td>${esc(cls.classCode)}</td>
+                      <td>${esc(cls.name)}</td>
+                      <td>${esc(cls.weekdayText)} ${esc(cls.startTime)}–${esc(cls.endTime)}</td>
+                      <td>${esc(cls.location)}</td>
+                      <td>${cls.capacity}</td>
+                      <td>${cls.booked}</td>
+                      <td>${cls.remaining}</td>
+                      <td><span class="status-pill ${cls.status === 'open' ? 'open' : 'closed'}">${cls.status === 'open' ? '开放' : '已关闭'}</span></td>
+                      <td class="class-actions">
+                        <button type="button" class="btn-ghost btn-mini" data-roster="${cls.id}">查看名单</button>
+                        <a class="btn-ghost btn-mini" href="/api/teacher/classes/${cls.id}/students.csv" download>导出</a>
+                      </td>
+                    </tr>`).join('') : '<tr><td colspan="9" class="roster-empty">该课程暂无班次</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </section>`).join('');
+
+        mount.querySelectorAll('[data-roster]').forEach((button) => {
+          button.addEventListener('click', () => loadRoster(Number(button.dataset.roster)));
+        });
+      }
+
+      async function loadRoster(classId) {
+        const card = document.getElementById('rosterCard');
+        const body = document.getElementById('rosterBody');
+        const empty = document.getElementById('rosterEmpty');
+        try {
+          const result = await App.api(`/api/teacher/classes/${classId}/students`);
+          const cls = result.class;
+          document.getElementById('rosterTitle').textContent = `${cls.courseCode} · ${cls.classCode} ${cls.name} 名单`;
+          document.getElementById('rosterMeta').textContent =
+            `${cls.weekdayText} ${cls.startTime}–${cls.endTime} · ${cls.location} · ${cls.booked}/${cls.capacity} 人`;
+          document.getElementById('exportLink').href = `/api/teacher/classes/${cls.id}/students.csv`;
+          body.innerHTML = result.students.map((row) => `
+            <tr>
+              <td>${esc(row.reg_no)}</td>
+              <td>${esc(row.student_no)}</td>
+              <td>${esc(row.student_name)}</td>
+              <td>${esc(row.phone)}</td>
+              <td>${esc(row.age)}</td>
+              <td>已确认</td>
+              <td>${esc(App.formatDateTime(row.created_at))}</td>
+            </tr>`).join('');
+          empty.hidden = result.students.length > 0;
+          card.hidden = false;
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (error) {
+          App.toast(error.message, 'error');
+        }
+      }
+
+      async function load() {
+        try {
+          const data = await App.api('/api/teacher/overview');
+          state.data = data;
+          renderStats(data.stats);
+          renderCourses(data.courses);
+        } catch (error) {
+          App.toast(error.message, 'error');
+        }
+      }
+
+      document.getElementById('refreshButton').addEventListener('click', load);
+      await load();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "applicant": {
+    "phone": "13800000001",
+    "age": 20,
+    "maskedPhone": "138****0001"
+  },
+  "invalidPhone": "12000000000",
+  "invalidName": "A",
+  "utc": "2026-06-01T00:30:00Z",
+  "shanghai": "2026-06-01 08:30",
+  "newYork": "05/31/2026 20:30",
+  "viewport": { "width": 390, "height": 844 }
+}

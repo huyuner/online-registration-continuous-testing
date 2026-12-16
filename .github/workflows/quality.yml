@@ -1,0 +1,62 @@
+name: Registration continuous testing quality gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_DATABASE: online_registration
+          MYSQL_USER: reg_app
+          MYSQL_PASSWORD: RegApp_2026
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: reg_app
+      DB_PASSWORD: RegApp_2026
+      DB_NAME: online_registration
+      CT_VARIANT: baseline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install e2e dependencies
+        working-directory: e2e
+        run: npm ci
+      - name: Install Chromium
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+      - name: Initialize database
+        run: npm run init-db
+      - name: Run continuous testing verify and gate
+        run: node continuous-testing/scripts/ct-verify.mjs
+      - name: Preserve evidence even after failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuous-testing-evidence
+          path: |
+            continuous-testing/reports/
+            e2e/test-results/
+            e2e/playwright-report/
+          retention-days: 14

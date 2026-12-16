@@ -1,0 +1,9 @@
+教学拟例，来源：老师参考包 continuous-testing-lab/examples/ai-candidate.txt
+不是本次实际调用 AI 的记录，也不参与自动执行。
+
+候选脚本：
+await page.goto('/register');
+await page.locator('input').first().fill('甲');
+await page.getByText('提交').click();
+await page.waitForTimeout(1000);
+expect(await page.title()).toBeTruthy();

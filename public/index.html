@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <div class="auth-brand">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">
+          <strong>在线培训报名系统</strong>
+          <small>Online Training Registration</small>
+        </span>
+      </div>
+
+      <p class="eyebrow">在线培训 · 统一报名平台</p>
+      <h1>选课、选班次、报名，<br />一次完成。</h1>
+      <p class="auth-sub">
+        登录后浏览课程余量与开课时间，选择合适的班次。系统会校验名额、重复报名与时间冲突，
+        并在报名成功后生成唯一报名号与确认通知。
+      </p>
+
+      <ol class="auth-steps">
+        <li>
+          <span class="step-index">01</span>
+          <span class="step-text"><strong>浏览课程</strong><small>查看名额与开课时间</small></span>
+        </li>
+        <li>
+          <span class="step-index">02</span>
+          <span class="step-text"><strong>填写信息</strong><small>姓名、手机号、年龄</small></span>
+        </li>
+        <li>
+          <span class="step-index">03</span>
+          <span class="step-text"><strong>选择班次</strong><small>检查余量与时间冲突</small></span>
+        </li>
+        <li>
+          <span class="step-index">04</span>
+          <span class="step-text"><strong>提交报名</strong><small>锁定名额并生成报名号</small></span>
+        </li>
+        <li>
+          <span class="step-index">05</span>
+          <span class="step-text"><strong>收到通知</strong><small>报名号与确认短信</small></span>
+        </li>
+      </ol>
+
+      <div class="auth-hero-foot">
+        <span class="pill">MySQL 事务</span>
+        <span class="pill">并发防超卖</span>
+        <span class="pill">学生端 + 教师端 + 管理员端</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="auth-card-badge">学生 / 教师 / 管理员</span>
+          <h2>登录</h2>
+          <p>使用学号、教师工号或管理员账号进入系统</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="studentNo">学号 / 教师工号 / 管理员账号</label>
+            <input id="studentNo" name="studentNo" autocomplete="username" placeholder="例如 student001" required />
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+          </div>
+          <div class="form-alert" id="loginAlert" hidden></div>
+          <button type="submit" class="btn-primary btn-block" id="loginButton">登录</button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-head"><strong>体验账号</strong><span>点击自动填入</span></div>
+          <button type="button" class="demo-account" data-no="student001" data-pwd="123456">
+            <span><strong>学生</strong><small>student001</small></span>
+            <code>123456</code>
+          </button>
+          <button type="button" class="demo-account" data-no="teacher001" data-pwd="123456">
+            <span><strong>教师</strong><small>teacher001</small></span>
+            <code>123456</code>
+          </button>
+          <button type="button" class="demo-account" data-no="admin" data-pwd="admin123">
+            <span><strong>管理员</strong><small>admin</small></span>
+            <code>admin123</code>
+          </button>
+        </div>
+
+        <p class="auth-switch">还没有账号？<a href="/register.html">立即注册</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const alertBox = document.getElementById('loginAlert');
+    const button = document.getElementById('loginButton');
+
+    function showAlert(message) {
+      alertBox.hidden = false;
+      alertBox.textContent = message;
+    }
+
+    document.querySelectorAll('.demo-account').forEach((item) => {
+      item.addEventListener('click', () => {
+        document.getElementById('studentNo').value = item.dataset.no;
+        document.getElementById('password').value = item.dataset.pwd;
+        alertBox.hidden = true;
+        document.getElementById('password').focus();
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      alertBox.hidden = true;
+
+      const studentNo = document.getElementById('studentNo').value.trim();
+      const password = document.getElementById('password').value;
+      if (!studentNo || !password) {
+        showAlert('请输入学号和密码');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = '登录中…';
+      try {
+        const data = await App.api('/api/auth/login', {
+          method: 'POST',
+          body: { studentNo, password }
+        });
+        // 只接受站内绝对路径：拒绝 //example.com（协议相对）与反斜杠变体，防止开放重定向
+        const rawNext = App.queryParam('next');
+        const next = rawNext && rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.includes('\\')
+          ? rawNext
+          : null;
+        if (data.user.role === 'admin') {
+          location.href = next && next.startsWith('/admin') ? next : '/admin.html';
+        } else if (data.user.role === 'teacher') {
+          location.href = next && next.startsWith('/teacher') ? next : '/teacher.html';
+        } else {
+          location.href = next && !next.startsWith('/admin') && !next.startsWith('/teacher')
+            ? next : '/courses.html';
+        }
+      } catch (error) {
+        showAlert(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = '登录';
+      }
+    });
+  </script>
+</body>
+</html>

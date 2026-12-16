@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-16T08:20:23.342Z",
+  "node": "v24.15.0",
+  "os": "win32 10.0.22631",
+  "variant": "seeded",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 1,
+  "gateExit": 1,
+  "workers": 1,
+  "retries": 0,
+  "requiredCases": 9,
+  "sourceSha256": {
+    "lib/validators.js": "4051382917b929c7d0f20feb3d2a1bfd28ca197dd0f8a2b56d67c132999e6c51",
+    "lib/format.js": "fb574a68d3f09b19d0569f19e029fa75ada60ecdad4feef9c596c7131735d196",
+    "server.js": "7cb79b6364141ef706a32128dc345bd21605b473a8e74db739a0ae5e0d539b2d",
+    "public/app.js": "75dbf74c2399a94174229876ee9595092ec984e5a07090b4f9411b83cbe41774",
+    "public/register.html": "b07f3afaceedb4a95eba38d1040ef4ca8a8b15c91dcf5676cc80573e9728bbd8",
+    "public/course.html": "0a59acd5be0657b8803d5f118e23ea14ec36d90b2693e3753ec8530f3796a2e2",
+    "public/localization.html": "285e77c00479e9326934dc60bbf1fb0a10a7f98d8d07a97b09f25532379aecad"
+  }
+}

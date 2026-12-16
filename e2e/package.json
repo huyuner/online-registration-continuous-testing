@@ -1,0 +1,20 @@
+{
+  "name": "online-registration-11-5-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "实验九/十：在线报名系统 11.5 的 Playwright 系统功能、接口、权限与并发测试",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:defects": "playwright test tests/08-defects.spec.ts --project=chromium",
+    "test:regression": "playwright test --grep @regression --project=chromium",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 9,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 9,
+  "firstPassRate": 1,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": []
+}
+
+{
+  "variant": "repaired",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 0,
+  "gateExit": 0,
+  "pass": true
+}

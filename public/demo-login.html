@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>并发测试登录 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="auth-body">
+  <main class="demo-login-shell" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;">
+    <section class="auth-card" style="width:min(460px,100%);">
+      <div class="auth-card-head">
+        <span class="auth-card-badge">并发测试</span>
+        <h2 id="demoTitle">正在准备测试账号…</h2>
+        <p id="demoSub">窗口会自动登录并进入 S202 报名页，请稍候。</p>
+      </div>
+      <div class="form-alert" id="demoAlert" hidden></div>
+      <div id="demoProgress" class="form-note">正在校验测试账号…</div>
+      <p class="auth-switch"><a href="/index.html">返回普通登录</a></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>
+    (async function init() {
+      const accountMap = {
+        student001: { name: '张三', password: '123456' },
+        student002: { name: '李四', password: '123456' }
+      };
+
+      const as = App.queryParam('as');
+      const rawNext = App.queryParam('next') || '/courses.html';
+      const next = rawNext.startsWith('/') && !rawNext.startsWith('//')
+        ? rawNext
+        : '/courses.html';
+      const account = accountMap[as];
+      const title = document.getElementById('demoTitle');
+      const sub = document.getElementById('demoSub');
+      const alertBox = document.getElementById('demoAlert');
+      const progress = document.getElementById('demoProgress');
+
+      if (!account) {
+        title.textContent = '测试账号不正确';
+        sub.textContent = '当前页面只支持 student001 或 student002。';
+        progress.hidden = true;
+        alertBox.hidden = false;
+        alertBox.textContent = '请从并发测试入口重新打开窗口。';
+        return;
+      }
+
+      title.textContent = `${account.name}（${as}）`;
+      sub.textContent = '正在切换到该账号，随后进入 S202 最后一个名额的报名页。';
+
+      try {
+        progress.textContent = '正在清理旧会话…';
+        await App.api('/api/auth/logout', { method: 'POST' });
+
+        progress.textContent = '正在登录测试账号…';
+        await App.api('/api/auth/login', {
+          method: 'POST',
+          body: { studentNo: as, password: account.password }
+        });
+
+        progress.textContent = '登录成功，正在打开报名页…';
+        location.replace(next);
+      } catch (error) {
+        title.textContent = '测试账号登录失败';
+        sub.textContent = '请确认数据库已初始化，并且服务正在运行。';
+        progress.hidden = true;
+        alertBox.hidden = false;
+        alertBox.textContent = error.message || '登录失败，请稍后重试';
+      }
+    })();
+  </script>
+</body>
+</html>

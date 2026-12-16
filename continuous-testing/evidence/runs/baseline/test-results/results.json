@@ -1,0 +1,644 @@
+{
+  "config": {
+    "argv": [
+      "D:\\NODE\\node.exe",
+      "D:\\虚拟C盘\\软件质量与测试\\在线报名系统11.25_实验九十\\在线报名系统11.25\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/10-continuous.spec.ts",
+      "tests/11-localization.spec.ts",
+      "--project=chromium"
+    ],
+    "configFile": "D:\\虚拟C盘\\软件质量与测试\\在线报名系统11.25_实验九十\\在线报名系统11.25\\e2e\\playwright.config.ts",
+    "rootDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "D:\\虚拟C盘\\软件质量与测试\\在线报名系统11.25_实验九十\\在线报名系统11.25\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\虚拟C盘\\软件质量与测试\\在线报名系统11.25_实验九十\\在线报名系统11.25\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\虚拟C盘\\软件质量与测试\\在线报名系统11.25_实验九十\\在线报名系统11.25\\e2e\\tests",
+        "snapshotDir": "D:\\虚拟C盘\\软件质量与测试\\在线报名系统11.25_实验九十\\在线报名系统11.25\\e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 10000,
+          "navigationTimeout": 15000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.js",
+      "cwd": "..",
+      "url": "http://127.0.0.1:3000/api/health",
+      "reuseExistingServer": false,
+      "env": {
+        "AI_AGENT": "claude-code_2-1-346_agent",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "ANTHROPIC_AUTH_TOKEN": "sk-9d5ad9b92ea54d519a5b128864672a56",
+        "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-flash",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash",
+        "ANTHROPIC_MODEL": "deepseek-flash",
+        "APPCODE_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\appcode.vmoptions",
+        "APPDATA": "C:\\Users\\25842\\AppData\\Roaming",
+        "APPLICATION_INSIGHTS_NO_STATSBEAT": "true",
+        "BUN_ENABLE_CRASH_REPORTING": "0",
+        "CHROME_CRASHPAD_PIPE_NAME": "\\\\.\\pipe\\crashpad_25032_SYEAMLRIXXJKCQHU",
+        "CLAUDECODE": "1",
+        "CLAUDE_AGENT_SDK_VERSION": "0.3.346",
+        "CLAUDE_CODE_CHILD_NOTES_DIR": "C:\\Users\\25842\\AppData\\Local\\Temp\\claude\\dc91aa8f51bfe65a\\1d78adc4-08fe-42b9-b070-c78403e06231\\started",
+        "CLAUDE_CODE_CHILD_SESSION": "1",
+        "CLAUDE_CODE_EMIT_STARTUP_TIMING": "1",
+        "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING": "true",
+        "CLAUDE_CODE_ENABLE_TASKS": "0",
+        "CLAUDE_CODE_ENTRYPOINT": "claude-vscode",
+        "CLAUDE_CODE_EXECPATH": "C:\\Users\\25842\\.vscode\\extensions\\anthropic.claude-code-2.1.346-win32-x64\\resources\\native-binary\\claude.exe",
+        "CLAUDE_CODE_HOST_HONORS_DEFAULT_TO_NO_IN_DIFF": "1",
+        "CLAUDE_CODE_MESSAGING_SOCKET": "\\\\.\\pipe\\LOCAL\\cc-msg-595908c1569dc5b88d681f5e094ae351",
+        "CLAUDE_CODE_MESSAGING_TOKEN": "95bdf0ea513f5b910c46571e3730991c",
+        "CLAUDE_CODE_QUESTION_PREVIEW_FORMAT": "markdown",
+        "CLAUDE_CODE_SESSION_ATTENDED": "1",
+        "CLAUDE_CODE_SESSION_ID": "1d78adc4-08fe-42b9-b070-c78403e06231",
+        "CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS": "0",
+        "CLAUDE_CODE_STARTUP_FAILURE_RESULTS": "1",
+        "CLAUDE_EFFORT": "high",
+        "CLAUDE_PID": "29160",
+        "CLION_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\clion.vmoptions",
+        "COMMONPROGRAMFILES": "C:\\Program Files\\Common Files",
+        "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+        "CommonProgramW6432": "C:\\Program Files\\Common Files",
+        "COMPUTERNAME": "HUSONGYAO",
+        "COMSPEC": "C:\\Windows\\system32\\cmd.exe",
+        "COREPACK_ENABLE_AUTO_PIN": "0",
+        "CT_MODE": "1",
+        "CT_VARIANT": "baseline",
+        "DATAGRIP_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\datagrip.vmoptions",
+        "DATASPELL_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\dataspell.vmoptions",
+        "DEVECOSTUDIO_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\devecostudio.vmoptions",
+        "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+        "EFC_15052": "1",
+        "EXEPATH": "D:\\Git\\bin",
+        "FPS_BROWSER_APP_PROFILE_STRING": "Internet Explorer",
+        "FPS_BROWSER_USER_PROFILE_STRING": "Default",
+        "GATEWAY_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\gateway.vmoptions",
+        "GIT_EDITOR": "true",
+        "GOLAND_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\goland.vmoptions",
+        "HADOOP_HOME": "D:\\bigdata\\hadoop-3.3.6",
+        "HBASE_HOME": "D:\\bigdata\\hbase-2.5.16",
+        "HOME": "C:\\Users\\25842",
+        "HOMEDRIVE": "C:",
+        "HOMEPATH": "\\Users\\25842",
+        "IDEA_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\idea.vmoptions",
+        "IGCCSVC_DB": "AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+bB2KnE2uE6R9emwd6mKlQQAAAACAAAAAAAQZgAAAAEAACAAAACqMCvtA4jkcOVHjeUeYOpE65RoCHlrI3lJtbwzwXGzoAAAAAAOgAAAAAIAACAAAAB6XNU8uuLPMPwCnF5jBfJ2toySWLhu/7SghioAl/E9umAAAAAPB9tijQpSHUwKwn2e7TkhnJd3h6Wu8G8cVyofDMYjCyEnzeBV5BVbWzpXTGo6M8g4J/3Ip+aj3qJY1KzWr3zeJzc1fO9fj0uOETb5Z/uPqGe4Lf0gD5MKcwj9C0p/0QtAAAAA8aKrztYEHm4IxXNd+ra6x+RQLT7GeO4v6Q9phcWD1xhwb5U9U47ec0WqaRMN2yk1BEBNuAkyAKfskxm3OOOgXA==",
+        "JAVA_HOME": "D:\\bigdata\\jdk8",
+        "JETBRAINSCLIENT_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\jetbrainsclient.vmoptions",
+        "JETBRAINS_CLIENT_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\jetbrains_client.vmoptions",
+        "LOCALAPPDATA": "C:\\Users\\25842\\AppData\\Local",
+        "LOGONSERVER": "\\\\HUSONGYAO",
+        "MAVEN_HOME": "D:\\maven\\maven\\apache-maven-3.9.5",
+        "MCP_CONNECTION_NONBLOCKING": "true",
+        "MSYSTEM": "MINGW64",
+        "NoDefaultCurrentDirectoryInExePath": "1",
+        "NUMBER_OF_PROCESSORS": "24",
+        "OLDPWD": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十",
+        "OLLAMA_HOST": "localhost:11434",
+        "OLLAMA_MODELS": "D:\\JZDSKit\\ollama_models",
+        "OneDrive": "C:\\Users\\25842\\OneDrive",
+        "OS": "Windows_NT",
+        "PATH": "C:\\Users\\25842\\bin;D:\\Git\\mingw64\\bin;D:\\Git\\usr\\local\\bin;D:\\Git\\usr\\bin;D:\\Git\\usr\\bin;D:\\Git\\mingw64\\bin;D:\\Git\\usr\\bin;C:\\Users\\25842\\bin;D:\\ZenTao\\zbox\\nssm\\win64;C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin;D:\\Tools\\VMwareTools\\VMware\\bin;C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin;D:\\Scripts;D:\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR;D:\\Program Files\\IBM\\SPSS\\Statistics\\24\\JRE\\bin;C:\\Program Files\\dotnet;D:\\maven\\maven\\apache-maven-3.9.5\\bin;D:\\Git\\cmd;D:\\NODE;C:\\Program Files\\WSL;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Users\\25842\\.qoder-cn\\entry;D:\\python312;D:\\python312\\Scripts;D:\\python312\\Scripts;D:\\python312;C:\\Users\\25842\\AppData\\Local\\Programs\\Python\\Launcher;C:\\Program Files\\MySQL\\MySQL Shell 8.0\\bin;C:\\Users\\25842\\AppData\\Local\\Programs\\Python\\Python39\\Scripts;C:\\Users\\25842\\AppData\\Local\\Programs\\Python\\Python39;C:\\Users\\25842\\AppData\\Local\\Microsoft\\WindowsApps;D:\\PyCharm 2024.1.3\\bin;D:\\Microsoft VS Code\\bin;C:\\Users\\25842\\A;C:\\Users\\25842\\.qoder-cn\\entry;D:\\python312;D:\\python312\\Scripts;D:\\python312\\Scripts;D:\\python312;C:\\Users\\25842\\AppData\\Local\\Programs\\Python\\Launcher;C:\\Program Files\\MySQL\\MySQL Shell 8.0\\bin;C:\\Users\\25842\\AppData\\Local\\Programs\\Python\\Python39\\Scripts;C:\\Users\\25842\\AppData\\Local\\Programs\\Python\\Python39;C:\\Users\\25842\\AppData\\Local\\Microsoft\\WindowsApps;D:\\PyCharm 2024.1.3\\bin;D:\\Microsoft VS Code\\bin;C:\\Users\\25842\\AppData\\Local\\GitHubDesktop\\bin;C:\\Users\\25842\\AppData\\Local\\Python\\bin;C:\\Users\\25842\\AppData\\Roaming\\npm;C:\\Users\\25842\\AppData\\Local\\Pandoc;C:\\Users\\25842\\AppData\\Local\\Programs\\gh;C:\\Users\\25842\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;D:\\bigdata\\jdk8\\bin;D:\\bigdata\\hadoop-3.3.6\\bin;D:\\bigdata\\hbase-2.5.16\\bin;D:\\bigdata\\spark-3.5.9\\bin;C:\\Users\\25842\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin;C:\\Users\\25842\\AppData\\Local\\Microsoft\\WinGet\\Packages\\aria2.aria2_Microsoft.Winget.Source_8wekyb3d8bbwe\\aria2-1.37.0-win-64bit-build1;C:\\Users\\25842\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Typst.Typst_Microsoft.Winget.Source_8wekyb3d8bbwe\\typst-x86_64-pc-windows-msvc;C:\\Users\\25842\\AppData\\Local\\Microsoft\\WinGet\\Packages\\oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe\\poppler-26.09.0\\Library\\bin;C:\\Users\\25842\\AppData\\Local\\Programs\\draw.io;C:\\Users\\25842\\.qoder-cn\\bin\\qoderclicn;D:\\Git\\usr\\bin\\vendor_perl;D:\\Git\\usr\\bin\\core_perl",
+        "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW",
+        "PHPSTORM_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\phpstorm.vmoptions",
+        "PLINK_PROTOCOL": "ssh",
+        "PROCESSOR_ARCHITECTURE": "AMD64",
+        "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "PROCESSOR_LEVEL": "6",
+        "PROCESSOR_REVISION": "b701",
+        "ProgramData": "C:\\ProgramData",
+        "PROGRAMFILES": "C:\\Program Files",
+        "ProgramFiles(x86)": "C:\\Program Files (x86)",
+        "ProgramW6432": "C:\\Program Files",
+        "PSModulePath": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+        "PT6HOME": "D:\\思科PT模拟器\\Cisco Packet Tracer 6.2sv",
+        "PUBLIC": "C:\\Users\\Public",
+        "PWD": "D:/虚拟C盘/软件质量与测试/在线报名系统11.25_实验九十/在线报名系统11.25",
+        "PyCharm": "D:\\PyCharm 2024.1.3\\bin;",
+        "PYCHARM_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\pycharm.vmoptions",
+        "RIDER_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\rider.vmoptions",
+        "RUBYMINE_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\rubymine.vmoptions",
+        "SESSIONNAME": "Console",
+        "SHELL": "D:\\Git\\bin\\bash.exe",
+        "SHLVL": "1",
+        "SPARK_HOME": "D:\\bigdata\\spark-3.5.9",
+        "STUDIO_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\studio.vmoptions",
+        "SYSTEMDRIVE": "C:",
+        "SYSTEMROOT": "C:\\Windows",
+        "TEMP": "C:\\Users\\25842\\AppData\\Local\\Temp",
+        "TERM": "xterm-256color",
+        "TMP": "C:\\Users\\25842\\AppData\\Local\\Temp",
+        "USERDOMAIN": "HUSONGYAO",
+        "USERDOMAIN_ROAMINGPROFILE": "HUSONGYAO",
+        "USERNAME": "25842",
+        "USERPROFILE": "C:\\Users\\25842",
+        "VSCODE_CODE_CACHE_PATH": "C:\\Users\\25842\\AppData\\Roaming\\Code\\CachedData\\c1c08d4bc39acf595a956a93846b9cd257d466af",
+        "VSCODE_CRASH_REPORTER_PROCESS_TYPE": "extensionHost",
+        "VSCODE_ESM_ENTRYPOINT": "vs/workbench/api/node/extensionHostProcess",
+        "VSCODE_HANDLES_UNCAUGHT_ERRORS": "true",
+        "VSCODE_IPC_HOOK": "\\\\.\\pipe\\c3d18803-1.150.0-main-sock",
+        "VSCODE_NLS_CONFIG": "{\"userLocale\":\"zh-cn\",\"osLocale\":\"zh-cn\",\"resolvedLanguage\":\"zh-cn\",\"defaultMessagesFile\":\"D:\\\\Microsoft VS Code\\\\c1c08d4bc3\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"languagePack\":{\"translationsConfigFile\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\\\\tcf.json\",\"messagesFile\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\\\\2a42424545c0ae224d872e45268e6be450d06d4cc9bd7af50250d6f1cd598e2d\\\\nls.messages.json\",\"corruptMarkerFile\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\\\\corrupted.info\"},\"locale\":\"zh-cn\",\"availableLanguages\":{\"*\":\"zh-cn\"},\"_languagePackId\":\"4ee95ae19a768de70ae681c362dbf3c9.zh-cn\",\"_languagePackSupport\":true,\"_translationsConfigFile\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\\\\tcf.json\",\"_cacheRoot\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\",\"_resolvedLanguagePackCoreLocation\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\\\\2a42424545c0ae224d872e45268e6be450d06d4cc9bd7af50250d6f1cd598e2d\",\"_corruptedFile\":\"C:\\\\Users\\\\25842\\\\AppData\\\\Roaming\\\\Code\\\\clp\\\\4ee95ae19a768de70ae681c362dbf3c9.zh-cn\\\\corrupted.info\",\"regionalLocale\":\"zh-cn\"}",
+        "VSCODE_NODE_COMPILE_CACHE_KIND": "extension-host",
+        "VSCODE_NODE_COMPILE_CACHE_ROOT": "D:\\Microsoft VS Code\\c1c08d4bc3\\resources\\app\\node-compile-cache",
+        "VSCODE_PID": "25032",
+        "WEBIDE_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\webide.vmoptions",
+        "WEBSTORM_VM_OPTIONS": "C:\\jetbraActivation\\vmoptions\\webstorm.vmoptions",
+        "WINDIR": "C:\\Windows",
+        "ZENTAO_ENV": "zbox-windows",
+        "ZES_ENABLE_SYSMAN": "1",
+        "ZT_CACHE_DRIVER": "redis",
+        "ZT_CACHE_ENABLE": "true",
+        "ZT_CACHE_LIFETIME": "300",
+        "ZT_CACHE_NAMESPACE": "zentao",
+        "ZT_CACHE_SCOPE": "private",
+        "ZT_REDIS_HOST": "127.0.0.1",
+        "ZT_REDIS_PASSWORD": "pass4Redis",
+        "ZT_REDIS_PORT": "6379",
+        "ZT_REDIS_SERIALIZER": "igbinary",
+        "ZT_REDIS_USERNAME": "root",
+        "_": "D:/NODE/node"
+      },
+      "timeout": 30000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "10-continuous.spec.ts",
+      "file": "10-continuous.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "第十四至十六讲：持续测试新增用例",
+          "file": "10-continuous.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_STU_01 [UI][REQ-09] 报名成功页手机号脱敏且源码不含完整手机号",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 940,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:17.098Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-bff287948c390c2e0ae8",
+              "file": "10-continuous.spec.ts",
+              "line": 15,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_02 [HTTP][REQ-09] 成功响应与学生“我的报名”脱敏，管理员保持原值",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 95,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:18.725Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-e239525da547c79de0f9",
+              "file": "10-continuous.spec.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_03 [UI][REQ-02] 注册页拒绝 12 开头手机号",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 416,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:18.825Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-6b3ed606b2e9f5c7bd55",
+              "file": "10-continuous.spec.ts",
+              "line": 62,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_04 [HTTP][REQ-01] 注册接口拒绝 1 字姓名",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:19.247Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-b2bc1e63065928a5acf5",
+              "file": "10-continuous.spec.ts",
+              "line": 75,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_05 [HTTP][REQ-02] 注册接口拒绝 12 开头手机号",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:19.261Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-ad2dd53106f74161a263",
+              "file": "10-continuous.spec.ts",
+              "line": 91,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_06 [UI][REQ-01] 注册页拒绝 1 字姓名",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:19.280Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-60c69835715313f37d2c",
+              "file": "10-continuous.spec.ts",
+              "line": 106,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_07 [UI][REQ-06] 未同意报名须知时不能提交报名",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 673,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:19.661Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-1f5e0a1e8e4400060529",
+              "file": "10-continuous.spec.ts",
+              "line": 118,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11-localization.spec.ts",
+      "file": "11-localization.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "REQ-08 本地化组件",
+          "file": "11-localization.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_LOC_01 [UI][REQ-08] zh-CN / Asia/Shanghai 390px 显示与布局",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 319,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:20.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "117faee75f1efdb6c9d7-8ae58c99decb5f2b6bb2",
+              "file": "11-localization.spec.ts",
+              "line": 11,
+              "column": 7
+            },
+            {
+              "title": "TC_LOC_02 [UI][REQ-08] en-US / America/New_York 390px 显示与布局",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 285,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:20:20.672Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "117faee75f1efdb6c9d7-6fb0835ca8e6f2a1c9f1",
+              "file": "11-localization.spec.ts",
+              "line": 35,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T08:20:15.831Z",
+    "duration": 5666.235,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

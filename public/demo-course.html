@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>并发测试 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/concurrency-demo.css" />
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <div class="demo-banner">
+      <div class="demo-banner-mark">⇄</div>
+      <div>
+        <strong>并发抢名额验证</strong>
+        <p>两个窗口已分别登录 student001（张三）和 student002（李四）。S202 只剩 1 个名额，请同时点击“提交报名”，观察是否只有一个请求成功。</p>
+      </div>
+    </div>
+
+    <div class="demo-page-head">
+      <div>
+        <h1>最后一个名额</h1>
+        <p>本页用于并发验证，不会替代课程中心的正式报名流程。</p>
+      </div>
+      <span class="pill" id="demoClassCode">S202 · 并发测试</span>
+    </div>
+
+    <div class="demo-course-grid">
+      <section class="card demo-class-card">
+        <div class="demo-account-strip">
+          <span class="demo-account-avatar" id="demoAvatar">张</span>
+          <div>
+            <strong id="demoUserName">正在加载…</strong>
+            <small id="demoUserNo">—</small>
+          </div>
+          <span class="demo-account-tag" id="demoAccountTag">测试账号</span>
+        </div>
+
+        <h2 id="demoClassTitle">正在加载班次…</h2>
+        <p class="demo-class-sub" id="demoClassSub">—</p>
+
+        <div class="demo-seat-row">
+          <div class="demo-seat-number">
+            <strong id="demoRemaining">—</strong>
+            <span>个剩余名额</span>
+          </div>
+          <div class="demo-seat-meta">
+            已报 <strong id="demoBooked">—</strong> / <span id="demoCapacity">—</span>
+            <br />
+            <span id="demoPercent">—</span>
+          </div>
+        </div>
+        <div class="demo-seat-bar" id="demoSeatBar"><span id="demoSeatFill"></span></div>
+
+        <dl class="demo-detail-list">
+          <div><dt>上课时间</dt><dd id="demoTime">—</dd></div>
+          <div><dt>上课地点</dt><dd id="demoLocation">—</dd></div>
+          <div><dt>学期</dt><dd id="demoSemester">—</dd></div>
+          <div><dt>报名状态</dt><dd id="demoEligibility">—</dd></div>
+        </dl>
+
+        <div class="demo-button-row">
+          <button type="button" class="btn-ghost" id="refreshSeatButton">刷新余量</button>
+        </div>
+        <p class="demo-note">提示：两个窗口的“提交报名”尽量同时点击；服务端会用事务和行锁串行处理，只有一个请求能拿到最后一个名额。</p>
+      </section>
+
+      <section class="card demo-form-card">
+        <h2>确认报名</h2>
+        <p>姓名来自当前登录账号，手机号和年龄可修改。提交后系统会锁定名额并生成报名号。</p>
+
+        <form id="demoEnrollForm" novalidate>
+          <div class="field">
+            <label for="demoName">姓名</label>
+            <input id="demoName" readonly class="input-readonly" value="—" />
+          </div>
+          <div class="field">
+            <label for="demoPhone">手机号</label>
+            <input id="demoPhone" inputmode="numeric" maxlength="11" placeholder="11 位数字" />
+          </div>
+          <div class="field">
+            <label for="demoAge">年龄</label>
+            <input id="demoAge" type="number" min="16" max="60" placeholder="16–60" />
+          </div>
+          <div class="form-alert" id="demoAlert" hidden></div>
+          <button type="submit" class="btn-primary btn-block demo-submit" id="demoSubmit">提交报名（抢最后一个名额）</button>
+        </form>
+
+        <div id="demoResult" class="demo-result" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">在线培训报名系统 V2.3.0 · 并发测试页</footer>
+
+  <script src="/app.js"></script>
+  <script>
+    const classCode = (App.queryParam('class') || 'S202').toUpperCase();
+    const courseIdParam = Number(App.queryParam('courseId'));
+    let currentUser = null;
+    let courseData = null;
+    let targetClass = null;
+    let submitting = false;
+    let hasSucceeded = false;
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function showAlert(message) {
+      const box = document.getElementById('demoAlert');
+      box.hidden = false;
+      box.textContent = message;
+    }
+
+    function hideAlert() {
+      const box = document.getElementById('demoAlert');
+      box.hidden = true;
+      box.textContent = '';
+    }
+
+    function renderAccount() {
+      setText('demoAvatar', currentUser.name ? currentUser.name.slice(0, 1) : 'U');
+      setText('demoUserName', `${currentUser.name}（${currentUser.studentNo}）`);
+      setText('demoUserNo', currentUser.role === 'admin' ? '管理员账号不能代替学生报名' : '当前窗口的登录账号');
+      setText('demoAccountTag', currentUser.role === 'admin' ? '管理员预览' : '测试账号');
+      document.getElementById('demoName').value = currentUser.name || '';
+      document.getElementById('demoPhone').value = currentUser.phone || '';
+      document.getElementById('demoAge').value = currentUser.age || '';
+    }
+
+    function renderClass() {
+      setText('demoClassCode', `${targetClass.class_code} · 并发测试`);
+      setText('demoClassTitle', `${courseData.course.title} · ${targetClass.name}`);
+      setText('demoClassSub', `班次 ${targetClass.class_code} · ${targetClass.weekdayText} ${targetClass.startTime}–${targetClass.endTime}`);
+      setText('demoRemaining', Math.max(0, targetClass.remaining));
+      setText('demoBooked', targetClass.booked);
+      setText('demoCapacity', targetClass.capacity);
+      setText('demoPercent', `已使用 ${Math.min(100, Math.round((targetClass.booked / targetClass.capacity) * 100))}%`);
+      setText('demoTime', `${targetClass.weekdayText} ${targetClass.startTime}–${targetClass.endTime}`);
+      setText('demoLocation', targetClass.location);
+      setText('demoSemester', targetClass.semester || '—');
+      setText('demoEligibility', targetClass.enrollment.reason);
+
+      const bar = document.getElementById('demoSeatBar');
+      const fill = document.getElementById('demoSeatFill');
+      const percent = Math.min(100, Math.round((targetClass.booked / targetClass.capacity) * 100));
+      fill.style.width = `${percent}%`;
+      bar.classList.toggle('full', targetClass.remaining <= 0);
+
+      updateSubmitState();
+    }
+
+    function updateSubmitState() {
+      const button = document.getElementById('demoSubmit');
+      if (!targetClass || !currentUser) {
+        button.disabled = true;
+        button.textContent = '正在加载…';
+        return;
+      }
+      if (currentUser.role !== 'student') {
+        button.disabled = true;
+        button.textContent = '管理员账号不能报名';
+        return;
+      }
+      if (hasSucceeded) {
+        button.disabled = true;
+        button.textContent = '本窗口已报名成功';
+        return;
+      }
+      if (submitting) {
+        button.disabled = true;
+        button.textContent = '提交中…';
+        return;
+      }
+      if (targetClass.remaining <= 0) {
+        button.disabled = true;
+        button.textContent = '名额已满，无法报名';
+        return;
+      }
+      button.disabled = false;
+      button.textContent = '提交报名（抢最后一个名额）';
+    }
+
+    async function loadData() {
+      let courseId = Number.isInteger(courseIdParam) && courseIdParam > 0 ? courseIdParam : 0;
+      if (!courseId) {
+        const list = await App.api('/api/courses');
+        const course = list.courses.find((item) => item.course_code === 'C101') || list.courses[0];
+        if (!course) throw new Error('课程列表为空，请先执行 npm run init-db');
+        courseId = course.id;
+      }
+
+      courseData = await App.api('/api/courses/' + courseId);
+      targetClass = courseData.classes.find((item) => item.class_code === classCode);
+      if (!targetClass) {
+        throw new Error(`未找到班次 ${classCode}，请确认测试数据已初始化`);
+      }
+      renderClass();
+    }
+
+    async function refreshClass() {
+      const data = await App.api('/api/courses/' + courseData.course.id);
+      courseData = data;
+      targetClass = courseData.classes.find((item) => item.class_code === classCode);
+      if (targetClass) renderClass();
+    }
+
+    function showSuccess(data, elapsedMs) {
+      const result = document.getElementById('demoResult');
+      result.className = 'demo-result ok';
+      result.hidden = false;
+      result.innerHTML = `
+        <div class="demo-result-head">
+          <span class="demo-result-mark">✓</span>
+          <h2>报名成功，抢到最后一个名额</h2>
+        </div>
+        <div class="demo-reg-no">${App.escapeHtml(data.regNo)}</div>
+        <p>课程：${App.escapeHtml(data.courseTitle)} · 班次：${App.escapeHtml(data.classCode)}</p>
+        <p>服务端处理 ${data.responseTimeMs} ms，客户端等待 ${Math.round(elapsedMs)} ms；当前 ${data.booked}/${data.capacity}。</p>
+      `;
+    }
+
+    function showFailure(error, elapsedMs) {
+      const result = document.getElementById('demoResult');
+      result.className = 'demo-result fail';
+      result.hidden = false;
+      result.innerHTML = `
+        <div class="demo-result-head">
+          <span class="demo-result-mark">×</span>
+          <h2>报名失败</h2>
+        </div>
+        <p><span class="demo-code">${App.escapeHtml(error.code || 'ERROR')}</span></p>
+        <p>${App.escapeHtml(error.message || '请求失败')}</p>
+        <p>客户端等待 ${Math.round(elapsedMs)} ms；另一个窗口可能已经锁定最后一个名额。</p>
+      `;
+    }
+
+    async function submitEnrollment(event) {
+      event.preventDefault();
+      hideAlert();
+
+      const phone = document.getElementById('demoPhone').value.trim();
+      const age = Number(document.getElementById('demoAge').value.trim());
+      if (!/^1\d{10}$/.test(phone)) {
+        showAlert('手机号必须为 1 开头的 11 位数字');
+        return;
+      }
+      if (!Number.isInteger(age) || age < 16 || age > 60) {
+        showAlert('年龄必须为 16–60 岁的整数');
+        return;
+      }
+      if (!targetClass) {
+        showAlert('班次尚未加载完成，请稍后重试');
+        return;
+      }
+
+      submitting = true;
+      updateSubmitState();
+      const started = performance.now();
+      try {
+        const data = await App.api('/api/enrollments', {
+          method: 'POST',
+          body: { classId: targetClass.id, phone, age }
+        });
+        hasSucceeded = true;
+        showSuccess(data, performance.now() - started);
+        App.toast('抢名额成功，已生成报名号');
+      } catch (error) {
+        showFailure(error, performance.now() - started);
+        if (error.code === 'CLASS_FULL') {
+          App.toast('名额已被另一个请求锁定', 'error');
+        }
+      } finally {
+        submitting = false;
+        try { await refreshClass(); } catch { /* 保留当前结果 */ }
+        updateSubmitState();
+      }
+    }
+
+    document.getElementById('refreshSeatButton').addEventListener('click', async () => {
+      try {
+        await refreshClass();
+        App.toast('余量已刷新');
+      } catch (error) {
+        showAlert(error.message || '刷新失败');
+      }
+    });
+
+    document.getElementById('demoEnrollForm').addEventListener('submit', submitEnrollment);
+
+    (async function init() {
+      currentUser = await App.requireUser();
+      if (!currentUser) return;
+      App.renderHeader(currentUser, 'courses');
+      renderAccount();
+
+      if (currentUser.role !== 'student') {
+        showAlert('当前是管理员账号，不能代替学生报名。请使用 student001 或 student002 打开本页。');
+        updateSubmitState();
+        return;
+      }
+
+      try {
+        await loadData();
+      } catch (error) {
+        showAlert(error.message || '班次加载失败');
+        setText('demoClassTitle', '班次加载失败');
+        setText('demoClassSub', error.message || '请检查数据库和服务状态');
+      }
+    })();
+  </script>
+</body>
+</html>

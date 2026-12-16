@@ -1,0 +1,97 @@
+== Registration Continuous Testing - local CI simulation ==
+time=2026-12-16T08:21:03.501Z node=v24.15.0 os=win32 10.0.22631 cpus=24
+remote=NOT_EXECUTED reason=no repository permission / not pushed; workflow=.github/workflows/quality.yml
+
+--- round=baseline ---
+[init] 仅重置数据，保留现有表结构…
+[init] 正在写入初始数据…
+[init] 完成： {"users":42,"courses":8,"classes":12,"enrollments":98}
+[init] 演示账号：student001 / 123456；教师：teacher001 / 123456；管理员：admin / admin123
+{
+  "pass": true,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 9,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 9,
+  "firstPassRate": 1,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": []
+}
+
+{
+  "variant": "baseline",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 0,
+  "gateExit": 0,
+  "pass": true
+}
+ROUND baseline: exit=0 expected=0 OK
+
+--- round=seeded ---
+[init] 仅重置数据，保留现有表结构…
+[init] 正在写入初始数据…
+[init] 完成： {"users":42,"courses":8,"classes":12,"enrollments":98}
+[init] 演示账号：student001 / 123456；教师：teacher001 / 123456；管理员：admin / admin123
+{
+  "pass": false,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 9,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 5,
+  "firstPassRate": 0.5555555555555556,
+  "failed": 4,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": [
+    "存在失败、跳过、重试或非首次通过的用例"
+  ]
+}
+
+{
+  "variant": "seeded",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 1,
+  "gateExit": 1,
+  "pass": false
+}
+ROUND seeded: exit=1 expected=1 OK
+
+--- round=repaired ---
+[init] 仅重置数据，保留现有表结构…
+[init] 正在写入初始数据…
+[init] 完成： {"users":42,"courses":8,"classes":12,"enrollments":98}
+[init] 演示账号：student001 / 123456；教师：teacher001 / 123456；管理员：admin / admin123
+{
+  "pass": true,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 9,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 9,
+  "firstPassRate": 1,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": []
+}
+
+{
+  "variant": "repaired",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 0,
+  "gateExit": 0,
+  "pass": true
+}
+ROUND repaired: exit=0 expected=0 OK
+
+LOCAL_CI_RESULT=PASS (seeded gate rejection is the expected quality-gate outcome)

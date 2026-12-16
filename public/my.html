@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的报名 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">个人中心</p>
+        <h1>我的报名</h1>
+        <p class="page-sub" id="mySummary">正在读取你的报名记录…</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/courses.html">继续选课</a>
+      </div>
+    </section>
+
+    <section class="stats-strip" id="myStats"></section>
+
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-button active" data-tab="enrollments" role="tab">报名记录</button>
+      <button type="button" class="tab-button" data-tab="notifications" role="tab">通知消息</button>
+    </div>
+
+    <section class="tab-panel" id="panel-enrollments">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>已报名班次</h2>
+          <span class="muted">开课前可取消报名，名额会立即释放</span>
+        </div>
+        <div class="table-scroll" id="enrollmentTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>报名号</th>
+                <th>课程 / 班次</th>
+                <th>上课时间</th>
+                <th>地点</th>
+                <th>手机号</th>
+                <th>报名时间</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="enrollmentBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="enrollmentEmpty" hidden>
+          <div class="empty-icon">＋</div>
+          <h3>还没有报名记录</h3>
+          <p>去课程中心浏览课程，选择一个有余量的班次开始报名。</p>
+          <a class="btn-primary" href="/courses.html">浏览课程</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-notifications" hidden>
+      <div class="card">
+        <div class="card-title-row">
+          <h2>通知消息</h2>
+          <span class="muted">报名成功后自动生成的确认通知（模拟短信）</span>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+        <div class="empty-state" id="notificationEmpty" hidden>
+          <div class="empty-icon">✉</div>
+          <h3>暂无通知</h3>
+          <p>报名成功后，这里会显示确认短信内容。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="empty-state" id="loadError" hidden>
+      <div class="empty-icon">!</div>
+      <h3>数据加载失败</h3>
+      <p id="loadErrorMessage"></p>
+      <button type="button" class="btn-ghost" id="retryLoad">重新加载</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">在线培训报名系统 V2.3.0 · 数据存储于 MySQL</footer>
+
+  <script src="/app.js"></script>
+  <script>
+    let currentUser = null;
+    let enrollments = [];
+    let notifications = [];
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-button').forEach((button) => {
+        button.classList.toggle('active', button.dataset.tab === tab);
+      });
+      document.getElementById('panel-enrollments').hidden = tab !== 'enrollments';
+      document.getElementById('panel-notifications').hidden = tab !== 'notifications';
+      const url = new URL(location.href);
+      if (tab === 'notifications') url.searchParams.set('tab', 'notifications');
+      else url.searchParams.delete('tab');
+      history.replaceState(null, '', url.toString());
+    }
+
+    function renderStats() {
+      const credits = enrollments.reduce((sum, item) => sum + Number(item.credits || 0), 0);
+      const uniqueCourses = new Set(enrollments.map((item) => item.course_code)).size;
+      document.getElementById('myStats').innerHTML = `
+        <div class="strip-item"><strong>${enrollments.length}</strong><span>已报名班次</span></div>
+        <div class="strip-item"><strong>${uniqueCourses}</strong><span>课程数</span></div>
+        <div class="strip-item"><strong>${credits}</strong><span>合计学分</span></div>
+        <div class="strip-item"><strong>${notifications.length}</strong><span>通知消息</span></div>
+      `;
+      document.getElementById('mySummary').textContent = enrollments.length
+        ? `${currentUser.name}，你已报名 ${enrollments.length} 个班次，共 ${credits} 学分。`
+        : `${currentUser.name}，你还没有报名任何班次。`;
+    }
+
+    function renderEnrollments() {
+      const body = document.getElementById('enrollmentBody');
+      const empty = document.getElementById('enrollmentEmpty');
+      const wrap = document.getElementById('enrollmentTableWrap');
+
+      if (!enrollments.length) {
+        body.innerHTML = '';
+        wrap.hidden = true;
+        empty.hidden = false;
+        return;
+      }
+
+      wrap.hidden = false;
+      empty.hidden = true;
+      body.innerHTML = enrollments.map((item) => `
+        <tr>
+          <td><span class="reg-no-inline">${App.escapeHtml(item.reg_no)}</span></td>
+          <td>
+            <div class="cell-title">${App.escapeHtml(item.title)}</div>
+            <div class="cell-sub">${App.escapeHtml(item.class_code)} · ${App.escapeHtml(item.class_name)}</div>
+          </td>
+          <td>
+            <div>${item.weekdayText}</div>
+            <div class="cell-sub">${item.startTime}–${item.endTime}</div>
+          </td>
+          <td>${App.escapeHtml(item.location)}</td>
+          <td>${App.escapeHtml(item.phone)}</td>
+          <td>${App.formatDateTime(item.created_at)}</td>
+          <td><span class="badge badge-success">已确认</span></td>
+          <td>
+            <button type="button" class="btn-ghost btn-small btn-cancel" data-id="${item.id}" data-reg="${App.escapeHtml(item.reg_no)}">
+              取消报名
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      body.querySelectorAll('.btn-cancel').forEach((button) => {
+        button.addEventListener('click', () => cancelEnrollment(button.dataset.id, button.dataset.reg, button));
+      });
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notificationList');
+      const empty = document.getElementById('notificationEmpty');
+
+      if (!notifications.length) {
+        list.innerHTML = '';
+        empty.hidden = false;
+        return;
+      }
+
+      empty.hidden = true;
+      list.innerHTML = notifications.map((item) => `
+        <article class="notification-item">
+          <div class="notification-icon">✉</div>
+          <div class="notification-body">
+            <div class="notification-head">
+              <strong>报名成功通知</strong>
+              <span class="badge badge-success">${item.status === 'sent' ? '已发送' : item.status}</span>
+            </div>
+            <p>${App.escapeHtml(item.content)}</p>
+            <div class="notification-meta">
+              <span>报名号 ${App.escapeHtml(item.reg_no)}</span>
+              <span>接收号码 ${App.escapeHtml(item.recipient)}</span>
+              <span>${App.formatDateTime(item.created_at)}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function cancelEnrollment(id, regNo, button) {
+      if (!window.confirm(`确认取消报名 ${regNo}？取消后名额将立即释放。`)) return;
+      button.disabled = true;
+      button.textContent = '取消中…';
+      try {
+        await App.api('/api/enrollments/' + id, { method: 'DELETE' });
+        App.toast('已取消报名，名额已释放');
+        await loadAll();
+      } catch (error) {
+        App.toast(error.message, 'error');
+        button.disabled = false;
+        button.textContent = '取消报名';
+      }
+    }
+
+    async function loadAll() {
+      document.getElementById('loadError').hidden = true;
+      try {
+        const [enrollmentData, notificationData] = await Promise.all([
+          App.api('/api/enrollments/my'),
+          App.api('/api/notifications/my')
+        ]);
+        enrollments = enrollmentData.enrollments;
+        notifications = notificationData.notifications;
+        renderStats();
+        renderEnrollments();
+        renderNotifications();
+      } catch (error) {
+        document.getElementById('loadError').hidden = false;
+        document.getElementById('loadErrorMessage').textContent = error.message;
+      }
+    }
+
+    document.querySelectorAll('.tab-button').forEach((button) => {
+      button.addEventListener('click', () => switchTab(button.dataset.tab));
+    });
+    document.getElementById('retryLoad').addEventListener('click', loadAll);
+
+    (async function init() {
+      currentUser = await App.requireUser();
+      if (!currentUser) return;
+
+      if (currentUser.role !== 'student') {
+        location.replace(currentUser.role === 'teacher' ? '/teacher.html' : '/admin.html');
+        return;
+      }
+
+      App.renderHeader(currentUser, 'my');
+      await loadAll();
+
+      if (App.queryParam('tab') === 'notifications') switchTab('notifications');
+    })();
+  </script>
+</body>
+</html>

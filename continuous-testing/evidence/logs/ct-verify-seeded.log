@@ -1,0 +1,25 @@
+{
+  "pass": false,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 9,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 5,
+  "firstPassRate": 0.5555555555555556,
+  "failed": 4,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": [
+    "存在失败、跳过、重试或非首次通过的用例"
+  ]
+}
+
+{
+  "variant": "seeded",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 1,
+  "gateExit": 1,
+  "pass": false
+}

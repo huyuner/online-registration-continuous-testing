@@ -1,0 +1,7 @@
+﻿test_suite,test_file,case_count,data_type,data_file,key_data
+单元测试,tests/unit/*.test.js,37,代码内联 + Fake/Stub,tests/datasets/单元测试用例清单.csv；tests/unit/support/fakes.js,APPLICANT、sampleClass、内存仓储
+集成测试,tests/integration/it-cases.js,6,种子数据 + CSV 输入,tests/datasets/集成测试输入数据.csv；db/seed.js,student001/002、S202、13800000001/2
+数据驱动测试,tests/data-driven/run-cases.js,32,CSV 驱动,tests/datasets/数据驱动报名用例.csv,TC-001～TC-032
+接口回归测试,tests/api-test.js,62,代码内联 + 运行时临时数据,tests/datasets/接口回归测试用例清单.csv,tapi_/T 时间戳临时账号与课程
+并发测试,server.js；db/dataset.js,按文件行数,CSV 驱动（一键运行读取）,tests/datasets/并发测试账号数据.csv,load001～loadN，N=文件行数
+持续集成,scripts/ci.js,137,调度以上全部测试,—,—

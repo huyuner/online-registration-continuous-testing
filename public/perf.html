@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>性能测试台 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    .perf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .perf-card { background: #fff; border: 1px solid #dbe4f0; border-radius: 12px; padding: 16px 18px;
+                 box-shadow: 0 2px 10px rgba(31,56,100,.05); }
+    .perf-card .label { font-size: 12px; color: #7c8ba1; letter-spacing: .2px; }
+    .perf-card .value { margin-top: 6px; font-size: 24px; font-weight: 700; color: #173a53; }
+    .perf-card .unit { font-size: 12px; font-weight: 500; color: #7c8ba1; margin-left: 3px; }
+    .perf-card.warn .value { color: #c0504d; }
+    .perf-card.ok .value { color: #4f9d69; }
+    .perf-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .perf-toolbar label { font-size: 12px; color: #5b7290; display: block; margin-bottom: 5px; }
+    .perf-toolbar input { width: 170px; padding: 9px 11px; border: 1px solid #cfdaea; border-radius: 9px;
+                          font-size: 13px; }
+    .perf-note { margin: 12px 0 0; font-size: 12.3px; color: #7c8ba1; line-height: 1.7; }
+    .perf-table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+    .perf-table th { background: #173a53; color: #fff; text-align: left; padding: 8px 10px; white-space: nowrap; }
+    .perf-table td { border-bottom: 1px solid #e8eef6; padding: 8px 10px; color: #26364c; }
+    .perf-table tr.pass td:nth-child(18) { color: #4f9d69; font-weight: 700; }
+    .perf-banner { display: none; margin-bottom: 16px; padding: 12px 15px; border-radius: 10px;
+                   background: #fff6f5; border: 1px solid #f0c9c5; color: #8a3a34; font-size: 13px; }
+    .chart-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .chart-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:14px; margin-top:14px; }
+    .chart-card { border:1px solid #dbe4f0; border-radius:12px; background:#fff; padding:12px 14px 8px;
+                  box-shadow:0 2px 10px rgba(31,56,100,.04); }
+    .chart-card h3 { margin:0 0 2px; font-size:13px; color:#173a53; }
+    .chart-card .chart-sub { font-size:11px; color:#7c8ba1; margin-bottom:6px; }
+    .chart-card canvas { display:block; width:100%; height:190px; }
+    .chart-controls { display:flex; gap:8px; align-items:center; }
+    .chart-controls .muted { font-size:12px; }
+    @media (max-width: 980px) { .perf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                                .chart-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">管理员 · 第十一至十三讲</p>
+        <h1>性能测试与实时监控台</h1>
+        <p class="page-sub">查看专用性能班次、实时 CPU/内存/事件循环/数据库/报名一致性/应用层 I/O 曲线，以及最近一次 JMeter 套件结果。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-ghost" href="/admin.html">返回管理后台</a>
+        <button type="button" class="btn-ghost" id="refreshButton">刷新</button>
+      </div>
+    </section>
+
+    <div class="perf-banner" id="perfBanner">
+      性能实验模式未启用。请用 <strong>PERF_MODE=1</strong> 启动服务后刷新本页。
+    </div>
+
+    <section class="card" style="margin-bottom:16px">
+      <div class="card-title-row">
+        <h2>性能班次与复位</h2>
+        <span class="muted">PERF101-01 · 与演示班次 S201～S212 隔离</span>
+      </div>
+      <div class="perf-grid" style="margin:14px 0 18px">
+        <div class="perf-card"><div class="label">报名记录 records</div><div class="value" id="kpiRecords">—</div></div>
+        <div class="perf-card"><div class="label">班次已报 currentPeople</div><div class="value" id="kpiCurrent">—</div></div>
+        <div class="perf-card"><div class="label">容量 capacity</div><div class="value" id="kpiCapacity">—</div></div>
+        <div class="perf-card" id="kpiConsistentCard"><div class="label">一致性 duplicates</div><div class="value" id="kpiDuplicates">—</div></div>
+      </div>
+      <div class="perf-toolbar">
+        <div>
+          <label for="capacityInput">复位目标容量（0–100000）</label>
+          <input id="capacityInput" type="number" min="0" max="100000" step="1" value="100000" />
+        </div>
+        <button type="button" class="btn-primary" id="resetButton">复位性能班次</button>
+        <span class="muted" id="resetHint">复位会删除 PERF101-01 的全部报名记录，仅用于实验环境。</span>
+      </div>
+      <p class="perf-note">
+        容量 0 用于“名额已满”场景；容量 100000 用于正常报名。JMeter 套件执行前会自动复位。
+      </p>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <div class="chart-head">
+        <div>
+          <div class="card-title-row"><h2>实时指标曲线</h2><span class="muted" id="metricsTime">—</span></div>
+          <p class="perf-note" style="margin-top:4px">页面打开后自动采样，每 2 秒一次，保留最近 120 个点；无需点击。若一直显示“等待采样”，请确认服务以 PERF_MODE=1 启动；要看负载曲线，请先运行 perf/运行性能测试套件.bat 或 JMeter success 场景。</p>
+        </div>
+        <div class="chart-controls">
+          <span class="muted" id="sampleCount">0 个样本</span>
+          <button type="button" class="btn-ghost" id="toggleMonitor">暂停监控</button>
+          <button type="button" class="btn-ghost" id="clearMonitor">清空曲线</button>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>CPU 利用率（%）</h3><div class="chart-sub">Node 进程累计平均 vs 系统 CPU</div>
+          <canvas id="chartCpu"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>内存（MB）</h3><div class="chart-sub">RSS 与 V8 Heap</div>
+          <canvas id="chartMem"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>事件循环延迟（ms）</h3><div class="chart-sub">0 ms 定时器排队时间</div>
+          <canvas id="chartLag"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>数据库连接</h3><div class="chart-sub">Threads_connected / Threads_running</div>
+          <canvas id="chartDb"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>报名一致性（累计）</h3><div class="chart-sub">records 与 currentPeople 应重合</div>
+          <canvas id="chartConsistency"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>InnoDB 行锁等待（累计）</h3><div class="chart-sub">Innodb_row_lock_waits</div>
+          <canvas id="chartLock"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>应用层网络 I/O（KB/s）</h3><div class="chart-sub">HTTP socket 接收 rx / 发送 tx</div>
+          <canvas id="chartNet"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>应用层磁盘 I/O（KB/s）</h3><div class="chart-sub">静态资源读取 / 应用写盘</div>
+          <canvas id="chartDisk"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <div class="card-title-row">
+        <h2>实时资源指标</h2>
+        <span class="muted" id="metricsTime2">—</span>
+      </div>
+      <div class="perf-grid" style="margin-top:14px">
+        <div class="perf-card"><div class="label">Node 进程 CPU（累计平均）</div><div class="value"><span id="mProcCpu">—</span><span class="unit">%</span></div></div>
+        <div class="perf-card"><div class="label">系统 CPU</div><div class="value"><span id="mSysCpu">—</span><span class="unit">%</span></div></div>
+        <div class="perf-card"><div class="label">常驻内存 RSS</div><div class="value"><span id="mRss">—</span><span class="unit">MB</span></div></div>
+        <div class="perf-card"><div class="label">事件循环延迟</div><div class="value"><span id="mLag">—</span><span class="unit">ms</span></div></div>
+        <div class="perf-card"><div class="label">连接池 已用 / 空闲 / 排队</div><div class="value" style="font-size:18px"><span id="mPool">—</span></div></div>
+        <div class="perf-card"><div class="label">MySQL 连接 / 运行线程</div><div class="value" style="font-size:18px"><span id="mDbThreads">—</span></div></div>
+        <div class="perf-card"><div class="label">InnoDB 行锁等待次数</div><div class="value" style="font-size:18px"><span id="mLockWaits">—</span></div></div>
+        <div class="perf-card"><div class="label">平均行锁等待</div><div class="value" style="font-size:18px"><span id="mLockAvg">—</span><span class="unit">ms</span></div></div>
+        <div class="perf-card"><div class="label">网络 接收 / 发送</div><div class="value" style="font-size:18px"><span id="mNet">—</span><span class="unit">KB/s</span></div></div>
+        <div class="perf-card"><div class="label">磁盘 读 / 写</div><div class="value" style="font-size:18px"><span id="mDisk">—</span><span class="unit">KB/s</span></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <h2>最近一次 JMeter 套件结果</h2>
+        <span class="muted" id="runName">—</span>
+      </div>
+      <div class="table-scroll" style="margin-top:12px">
+        <table class="perf-table">
+          <thead>
+            <tr>
+              <th>运行</th><th>场景</th><th>线程</th><th>窗口(s)</th><th>样本</th>
+              <th>成功报名</th><th>预期拒绝</th><th>非预期失败</th><th>请求/秒</th>
+              <th>成功 TPS</th><th>P95(ms)</th><th>平均(ms)</th><th>错误率%</th>
+              <th>records</th><th>currentPeople</th><th>capacity</th><th>duplicates</th><th>一致</th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody">
+            <tr><td colspan="18" class="muted">暂无运行结果。请执行 perf/运行性能测试套件.bat。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="perf-note">
+        指标口径：稳定窗口 = 第一条样本 + Ramp-Up 至最后一条样本；P95 为最近秩法；full 场景的“预期拒绝”不计入成功报名 TPS。
+      </p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+      const user = await App.requireUser('admin');
+      if (!user) return;
+      App.renderHeader(user, 'admin');
+
+      const $ = (id) => document.getElementById(id);
+      let perfEnabled = true;
+      let monitoring = true;
+      let timer = null;
+      const MAX_POINTS = 120;
+      const history = {
+        ts: [], proc: [], sys: [], rss: [], heap: [], lag: [],
+        dbConn: [], dbRun: [], records: [], current: [], lock: [],
+        netRx: [], netTx: [], diskRead: [], diskWrite: []
+      };
+
+      const charts = [
+        { id: 'chartCpu', series: [
+          { key: 'proc', label: 'Node 进程平均', color: '#2E75B6' },
+          { key: 'sys', label: '系统 CPU', color: '#D99B2B' }] },
+        { id: 'chartMem', series: [
+          { key: 'rss', label: 'RSS', color: '#4F9D69' },
+          { key: 'heap', label: 'Heap', color: '#7A5FB5' }] },
+        { id: 'chartLag', series: [
+          { key: 'lag', label: '事件循环延迟', color: '#C0504D' }] },
+        { id: 'chartDb', series: [
+          { key: 'dbConn', label: 'Threads_connected', color: '#2E75B6' },
+          { key: 'dbRun', label: 'Threads_running', color: '#D99B2B' }] },
+        { id: 'chartConsistency', series: [
+          { key: 'records', label: 'records', color: '#2E75B6' },
+          { key: 'current', label: 'currentPeople', color: '#4F9D69' }] },
+        { id: 'chartLock', series: [
+          { key: 'lock', label: 'row_lock_waits', color: '#7A5FB5' }] },
+        { id: 'chartNet', series: [
+          { key: 'netRx', label: '接收 RX', color: '#2E75B6' },
+          { key: 'netTx', label: '发送 TX', color: '#4F9D69' }] },
+        { id: 'chartDisk', series: [
+          { key: 'diskRead', label: '磁盘读', color: '#D99B2B' },
+          { key: 'diskWrite', label: '磁盘写', color: '#C0504D' }] }
+      ];
+
+      function fmtTick(value) {
+        if (Math.abs(value) >= 1000000) return (value / 1000000).toFixed(1) + 'M';
+        if (Math.abs(value) >= 1000) return (value / 1000).toFixed(1) + 'k';
+        if (Math.abs(value) >= 10) return value.toFixed(0);
+        return value.toFixed(1);
+      }
+
+      function drawChart(cfg) {
+        const canvas = $(cfg.id);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(280, rect.width);
+        const h = 190;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const pad = { l: 46, r: 12, t: 26, b: 24 };
+        const plotW = w - pad.l - pad.r;
+        const plotH = h - pad.t - pad.b;
+        const n = history.ts.length;
+
+        ctx.font = '11px "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = '#7c8ba1';
+        ctx.strokeStyle = '#e6edf5';
+        ctx.lineWidth = 1;
+
+        if (n < 2) {
+          ctx.fillStyle = '#9aa9bb';
+          ctx.fillText('正在采样…约 2 秒后显示曲线（无需点击）', pad.l, pad.t + 20);
+          return;
+        }
+
+        let values = [];
+        for (const s of cfg.series) values = values.concat(history[s.key]);
+        let max = Math.max(...values, 1);
+        let min = Math.min(...values, 0);
+        if (max === min) max = min + 1;
+        max = min + (max - min) * 1.18;
+        const span = max - min;
+
+        const y = (v) => pad.t + plotH - ((v - min) / span) * plotH;
+        const x = (i) => pad.l + (i / (n - 1)) * plotW;
+
+        // grid + y labels
+        for (let g = 0; g <= 4; g += 1) {
+          const value = min + (span * g) / 4;
+          const py = y(value);
+          ctx.beginPath();
+          ctx.moveTo(pad.l, py);
+          ctx.lineTo(w - pad.r, py);
+          ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.textAlign = 'right';
+          ctx.fillText(fmtTick(value), pad.l - 6, py + 4);
+        }
+
+        // x labels: 2 s per point
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(`-${(n - 1) * 2}s`, pad.l, h - 6);
+        ctx.fillText('现在', w - pad.r, h - 6);
+
+        // lines
+        for (const s of cfg.series) {
+          ctx.beginPath();
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2;
+          history[s.key].forEach((v, i) => {
+            const px = x(i);
+            const py = y(v);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        }
+
+        // legend
+        ctx.textAlign = 'left';
+        let lx = pad.l;
+        for (const s of cfg.series) {
+          ctx.fillStyle = s.color;
+          ctx.fillRect(lx, 7, 14, 4);
+          ctx.fillStyle = '#52697d';
+          ctx.fillText(s.label, lx + 19, 12);
+          lx += 24 + ctx.measureText(s.label).width;
+        }
+      }
+
+      function drawAll() {
+        for (const cfg of charts) drawChart(cfg);
+      }
+
+      function pushSample(metrics, check) {
+        history.ts.push(metrics.ts);
+        history.proc.push(metrics.processCpuPercent || 0);
+        history.sys.push(metrics.systemCpuPercent || 0);
+        history.rss.push(metrics.rssMb || 0);
+        history.heap.push(metrics.heapUsedMb || 0);
+        history.lag.push(metrics.eventLoopLagMs || 0);
+        history.dbConn.push(metrics.db.Threads_connected || 0);
+        history.dbRun.push(metrics.db.Threads_running || 0);
+        history.records.push(check.records || 0);
+        history.current.push(check.currentPeople || 0);
+        history.lock.push(metrics.db.Innodb_row_lock_waits || 0);
+        const io = metrics.appIo && metrics.appIo.rates ? metrics.appIo.rates : {};
+        history.netRx.push((io.netRx || 0) / 1024);
+        history.netTx.push((io.netTx || 0) / 1024);
+        history.diskRead.push((io.diskRead || 0) / 1024);
+        history.diskWrite.push((io.diskWrite || 0) / 1024);
+        for (const key of Object.keys(history)) {
+          if (history[key].length > MAX_POINTS) history[key].shift();
+        }
+        $('sampleCount').textContent = `${history.ts.length} 个样本`;
+      }
+
+      function renderCheck(data) {
+        $('kpiRecords').textContent = data.records;
+        $('kpiCurrent').textContent = data.currentPeople;
+        $('kpiCapacity').textContent = data.capacity;
+        $('kpiDuplicates').textContent = data.duplicates;
+        const card = $('kpiConsistentCard');
+        card.classList.toggle('ok', data.consistent === true);
+        card.classList.toggle('warn', data.consistent !== true);
+      }
+
+      function renderMetrics(data) {
+        $('mProcCpu').textContent = data.processCpuPercent;
+        $('mSysCpu').textContent = data.systemCpuPercent;
+        $('mRss').textContent = data.rssMb;
+        $('mLag').textContent = data.eventLoopLagMs;
+        $('mPool').textContent = `${data.pool.all} / ${data.pool.free} / ${data.pool.queued}`;
+        $('mDbThreads').textContent = `${data.db.Threads_connected ?? '—'} / ${data.db.Threads_running ?? '—'}`;
+        $('mLockWaits').textContent = data.db.Innodb_row_lock_waits ?? '—';
+        $('mLockAvg').textContent = data.db.Innodb_row_lock_time_avg ?? '—';
+        const io = data.appIo && data.appIo.rates ? data.appIo.rates : {};
+        $('mNet').textContent = `${((io.netRx || 0) / 1024).toFixed(1)} / ${((io.netTx || 0) / 1024).toFixed(1)}`;
+        $('mDisk').textContent = `${((io.diskRead || 0) / 1024).toFixed(1)} / ${((io.diskWrite || 0) / 1024).toFixed(1)}`;
+        const text = new Date(data.ts).toLocaleString('zh-CN');
+        $('metricsTime').textContent = text;
+        $('metricsTime2').textContent = text;
+      }
+
+      function renderSummary(data) {
+        $('runName').textContent = data.run || '—';
+        const body = $('summaryBody');
+        if (!data.rows || !data.rows.length) {
+          body.innerHTML = '<tr><td colspan="18" class="muted">暂无运行结果。请执行 perf/运行性能测试套件.bat。</td></tr>';
+          return;
+        }
+        const rows = data.rows.slice(-40).reverse();
+        body.innerHTML = rows.map((row) => {
+          const consistent = String(row.consistent).toLowerCase() === 'true';
+          return `<tr class="${consistent ? 'pass' : ''}">
+            <td>${App.escapeHtml(row.runId)}</td>
+            <td>${App.escapeHtml(row.scenario)}</td>
+            <td>${App.escapeHtml(row.threads)}</td>
+            <td>${App.escapeHtml(row.windowSeconds)}</td>
+            <td>${App.escapeHtml(row.samples)}</td>
+            <td>${App.escapeHtml(row.successEnrollments)}</td>
+            <td>${App.escapeHtml(row.expectedRejects)}</td>
+            <td>${App.escapeHtml(row.unexpectedFailures)}</td>
+            <td>${App.escapeHtml(row.requestThroughput)}</td>
+            <td>${App.escapeHtml(row.successTps)}</td>
+            <td>${App.escapeHtml(row.p95Ms)}</td>
+            <td>${App.escapeHtml(row.averageMs)}</td>
+            <td>${App.escapeHtml(row.unexpectedErrorRate)}</td>
+            <td>${App.escapeHtml(row.records)}</td>
+            <td>${App.escapeHtml(row.currentPeople)}</td>
+            <td>${App.escapeHtml(row.capacity)}</td>
+            <td>${App.escapeHtml(row.duplicates)}</td>
+            <td>${consistent ? '✓' : '✕'}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      async function tick() {
+        if (!monitoring || !perfEnabled) return;
+        try {
+          const [metrics, check] = await Promise.all([
+            App.api('/api/perf/metrics'),
+            App.api('/api/perf/check')
+          ]);
+          perfEnabled = true;
+          $('perfBanner').style.display = 'none';
+          renderCheck(check);
+          renderMetrics(metrics);
+          pushSample(metrics, check);
+          drawAll();
+        } catch (error) {
+          perfEnabled = false;
+          showBanner('性能实验模式未启用。请用 PERF_MODE=1 启动服务后刷新本页。');
+        }
+      }
+
+      async function refresh() {
+        await tick();
+        try {
+          renderSummary(await App.api('/api/perf/summary'));
+        } catch {
+          renderSummary({ rows: [] });
+        }
+      }
+
+      function showBanner(message) {
+        const banner = $('perfBanner');
+        if (message) banner.textContent = message;
+        banner.style.display = 'block';
+      }
+
+      function schedule() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(tick, 2000);
+      }
+
+      $('refreshButton').addEventListener('click', refresh);
+      $('toggleMonitor').addEventListener('click', () => {
+        monitoring = !monitoring;
+        $('toggleMonitor').textContent = monitoring ? '暂停监控' : '继续监控';
+        if (monitoring) tick();
+      });
+      $('clearMonitor').addEventListener('click', () => {
+        for (const key of Object.keys(history)) history[key] = [];
+        $('sampleCount').textContent = '0 个样本';
+        drawAll();
+      });
+
+      $('resetButton').addEventListener('click', async () => {
+        if (!perfEnabled) {
+          App.toast('请先用 PERF_MODE=1 启动服务', 'error');
+          return;
+        }
+        const capacity = Number($('capacityInput').value);
+        if (!Number.isInteger(capacity) || capacity < 0 || capacity > 100000) {
+          App.toast('容量必须为 0–100000 的整数', 'error');
+          return;
+        }
+        if (!window.confirm(`确认把 PERF101-01 复位为容量 ${capacity}、清空全部报名记录？`)) return;
+        const button = $('resetButton');
+        button.disabled = true;
+        button.textContent = '复位中…';
+        try {
+          const data = await App.api('/api/perf/reset', { method: 'POST', body: { capacity } });
+          App.toast(`已复位：容量 ${data.capacity}，删除 ${data.deleted} 条报名`, 'success');
+          await refresh();
+        } catch (error) {
+          App.toast('复位失败：' + error.message, 'error');
+        } finally {
+          button.disabled = false;
+          button.textContent = '复位性能班次';
+        }
+      });
+
+      window.addEventListener('resize', drawAll);
+      await refresh();
+      setTimeout(tick, 900);
+      schedule();
+      drawAll();
+    })();
+  </script>
+</body>
+</html>

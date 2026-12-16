@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程中心 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">课程中心</p>
+        <h1 id="greeting">正在加载…</h1>
+        <p class="page-sub" id="pageSummary">正在读取课程与班次信息…</p>
+      </div>
+      <div class="hero-actions" id="heroActions"></div>
+    </section>
+
+    <section class="filter-bar card">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="keyword" type="search" placeholder="搜索课程名称、教师或课程编号" autocomplete="off" />
+      </div>
+      <div class="chip-row" id="categoryChips"></div>
+      <button type="button" class="btn-primary" id="searchButton">搜索</button>
+    </section>
+
+    <div class="result-meta" id="resultMeta"></div>
+    <section class="course-grid" id="courseGrid" aria-live="polite"></section>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon">⌕</div>
+      <h3>没有找到匹配的课程</h3>
+      <p>换一个关键词或选择其他类别试试。</p>
+      <button type="button" class="btn-ghost" id="resetFilter">清空筛选</button>
+    </div>
+
+    <div class="empty-state" id="errorState" hidden>
+      <div class="empty-icon">!</div>
+      <h3>课程加载失败</h3>
+      <p id="errorMessage">请检查服务与数据库是否正常。</p>
+      <button type="button" class="btn-ghost" id="retryButton">重新加载</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">在线培训报名系统 V2.3.0 · 数据存储于 MySQL</footer>
+
+  <script src="/app.js"></script>
+  <script>
+    let currentUser = null;
+    let currentCategory = '';
+    let categoriesLoaded = false;
+
+    const grid = document.getElementById('courseGrid');
+    const emptyState = document.getElementById('emptyState');
+    const errorState = document.getElementById('errorState');
+    const meta = document.getElementById('resultMeta');
+
+    function greetingText(name) {
+      const hour = new Date().getHours();
+      const prefix = hour < 6 ? '夜深了' : hour < 12 ? '早上好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好';
+      return `${prefix}，${name}`;
+    }
+
+    function renderSkeleton() {
+      grid.innerHTML = Array.from({ length: 4 }, () => `
+        <div class="course-card skeleton-card">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderCategories(categories) {
+      const mount = document.getElementById('categoryChips');
+      const items = [{ value: '', label: '全部' }].concat(
+        (categories || []).map((item) => ({ value: item, label: item }))
+      );
+      mount.innerHTML = items.map((item) => `
+        <button type="button" class="chip ${currentCategory === item.value ? 'active' : ''}" data-category="${App.escapeHtml(item.value)}">
+          ${App.escapeHtml(item.label)}
+        </button>
+      `).join('');
+
+      mount.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          currentCategory = chip.dataset.category;
+          renderCategories(categories);
+          loadCourses();
+        });
+      });
+    }
+
+    function renderCourses(courses) {
+      if (!courses.length) {
+        grid.innerHTML = '';
+        emptyState.hidden = false;
+        meta.textContent = '';
+        return;
+      }
+      emptyState.hidden = true;
+
+      grid.innerHTML = courses.map((course) => {
+        const full = Number(course.remaining_total) <= 0;
+        return `
+          <a class="course-card" href="/course.html?id=${course.id}">
+            <div class="course-card-head">
+              <span class="course-code">${App.escapeHtml(course.course_code)}</span>
+              <span class="badge ${full ? 'badge-danger' : 'badge-success'}">${full ? '已满' : '可报名'}</span>
+            </div>
+            <h3>${App.escapeHtml(course.title)}</h3>
+            <p class="course-desc">${App.escapeHtml(course.description || '暂无课程简介')}</p>
+            <div class="course-tags">
+              <span class="tag">${App.escapeHtml(course.category || '通用')}</span>
+              <span class="tag">${App.escapeHtml(course.teacher)}</span>
+              <span class="tag">${course.credits} 学分</span>
+            </div>
+            <div class="course-foot">
+              <span><strong>${course.open_class_count}</strong> 个班次</span>
+              <span class="${full ? 'text-danger' : 'text-success'}">
+                剩余 <strong>${course.remaining_total}</strong> 个名额
+              </span>
+              <span class="course-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function updateSummary(courses) {
+      const classCount = courses.reduce((sum, item) => sum + Number(item.open_class_count), 0);
+      const remaining = courses.reduce((sum, item) => sum + Number(item.remaining_total), 0);
+      const courseCount = courses.length;
+
+      if (currentUser.role === 'admin') {
+        document.getElementById('pageSummary').textContent =
+          `管理员预览：${courseCount} 门课程 · ${classCount} 个开放班次 · ${remaining} 个剩余名额`;
+      } else {
+        document.getElementById('pageSummary').textContent =
+          `${courseCount} 门课程 · ${classCount} 个开放班次 · 共 ${remaining} 个剩余名额`;
+      }
+    }
+
+    async function loadCourses() {
+      errorState.hidden = true;
+      renderSkeleton();
+      meta.textContent = '正在加载课程…';
+
+      const params = new URLSearchParams();
+      const keyword = document.getElementById('keyword').value.trim();
+      if (keyword) params.set('keyword', keyword);
+      if (currentCategory) params.set('category', currentCategory);
+
+      try {
+        const data = await App.api('/api/courses' + (params.toString() ? '?' + params.toString() : ''));
+        renderCourses(data.courses);
+        updateSummary(data.courses);
+
+        const keywordText = keyword ? `关键词“${keyword}” · ` : '';
+        const categoryText = currentCategory ? `类别“${currentCategory}” · ` : '';
+        meta.textContent = `${keywordText}${categoryText}共 ${data.courses.length} 门课程`;
+
+        if (!categoriesLoaded) {
+          renderCategories(data.categories);
+          categoriesLoaded = true;
+        }
+      } catch (error) {
+        grid.innerHTML = '';
+        emptyState.hidden = true;
+        errorState.hidden = false;
+        document.getElementById('errorMessage').textContent = error.message;
+        meta.textContent = '';
+      }
+    }
+
+    document.getElementById('searchButton').addEventListener('click', loadCourses);
+    document.getElementById('keyword').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        loadCourses();
+      }
+    });
+    document.getElementById('resetFilter').addEventListener('click', () => {
+      document.getElementById('keyword').value = '';
+      currentCategory = '';
+      categoriesLoaded = false;
+      loadCourses();
+    });
+    document.getElementById('retryButton').addEventListener('click', () => {
+      categoriesLoaded = false;
+      loadCourses();
+    });
+
+    (async function init() {
+      currentUser = await App.requireUser();
+      if (!currentUser) return;
+
+      App.renderHeader(currentUser, 'courses');
+      document.getElementById('greeting').textContent = currentUser.role === 'admin'
+        ? '课程预览（管理员）'
+        : greetingText(currentUser.name);
+
+      const actions = document.getElementById('heroActions');
+      if (currentUser.role === 'admin') {
+        actions.innerHTML = '<a class="btn-ghost" href="/admin.html">返回管理后台</a>';
+      } else {
+        actions.innerHTML = '<a class="btn-ghost" href="/my.html">我的报名</a>';
+      }
+
+      await loadCourses();
+    })();
+  </script>
+</body>
+</html>

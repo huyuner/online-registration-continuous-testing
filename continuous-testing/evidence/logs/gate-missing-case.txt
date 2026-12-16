@@ -1,0 +1,23 @@
+{
+  "pass": false,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 1,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 1,
+  "firstPassRate": 0.1111111111111111,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": [
+    "chromium/TC_STU_02 缺失或重复",
+    "chromium/TC_STU_03 缺失或重复",
+    "chromium/TC_STU_04 缺失或重复",
+    "chromium/TC_STU_05 缺失或重复",
+    "chromium/TC_STU_06 缺失或重复",
+    "chromium/TC_STU_07 缺失或重复",
+    "chromium/TC_LOC_01 缺失或重复",
+    "chromium/TC_LOC_02 缺失或重复"
+  ]
+}

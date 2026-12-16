@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>并发测试台 · 在线培训报名系统</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/concurrency-demo.css" />
+</head>
+<body class="app-body">
+  <header id="topbar"></header>
+
+  <main class="wrap page-main">
+    <div class="demo-page-head">
+      <div>
+        <p class="eyebrow">管理员 · 并发测试</p>
+        <h1>并发测试台</h1>
+        <p>双人并发验证、批量数据集压测、班次回退和一致性核对都在这一页完成。</p>
+      </div>
+      <a class="btn-ghost" href="/admin.html">返回管理后台</a>
+    </div>
+
+    <div class="demo-admin-grid">
+      <section class="card demo-admin-card">
+        <h2>双人并发验证</h2>
+        <p>用两个互相独立的浏览器会话同时抢 S202 的最后一个名额，验证同一班次最后名额的并发争抢。</p>
+        <ol class="demo-steps">
+          <li>运行项目根目录下的并发测试启动脚本；脚本会自动把 S202 重置为 29/30，并打开两个独立账号窗口。</li>
+          <li>两个窗口分别是 student001（张三）和 student002（李四），都会停在 S202 报名页。</li>
+          <li>在两个窗口同时点击“提交报名”。</li>
+          <li>预期：一个窗口显示报名成功和报名号，另一个显示 <code>CLASS_FULL</code>（名额已满）。</li>
+          <li>回到本页点击“刷新 S202 状态”，应看到 30/30、记录数 30、无重复。</li>
+        </ol>
+        <div class="demo-button-row">
+          <button type="button" class="btn-primary" id="resetSeatButton">重置 S202 为 29/30</button>
+          <button type="button" class="btn-ghost" id="refreshSeatButton">刷新 S202 状态</button>
+        </div>
+        <div class="demo-status-strip" id="seatStatus">
+          <div class="demo-status-item"><strong>—</strong><span>加载中</span></div>
+        </div>
+        <p class="demo-note">注意：普通浏览器同一配置文件下的两个标签页共享登录 Cookie，不能用于模拟两个学生同时报名；必须使用并发测试启动脚本打开的两个独立会话。</p>
+      </section>
+
+      <section class="card demo-admin-card">
+        <h2>批量并发压测</h2>
+        <p>自动创建 load001…loadN 学生账号，把 S202 重置为 29/30，再让 N 个请求在同一时刻发起报名。默认随机提交顺序，因此每轮抢到名额的账号可能不同。用于验证几十到几百人的并发。</p>
+        <div class="field">
+          <label for="loadCount">并发用户数（2–500）</label>
+          <input id="loadCount" type="number" min="2" max="500" value="100" />
+        </div>
+        <div class="field">
+          <label for="loadDelay">同步延迟（毫秒）</label>
+          <input id="loadDelay" type="number" min="20" max="1000" value="100" />
+        </div>
+        <label class="demo-check">
+          <input id="shuffleOrder" type="checkbox" checked />
+          <span>随机提交顺序（每轮赢家可能不同，更接近真实并发）</span>
+        </label>
+        <div class="demo-button-row">
+          <button type="button" class="btn-ghost" id="prepareDatasetButton">生成并下载数据集 CSV</button>
+          <button type="button" class="btn-primary" id="runLoadTestButton">重置并运行 N 人并发</button>
+          <button type="button" class="btn-ghost" id="resetAfterLoadButton">回退到 29/30</button>
+        </div>
+        <p class="demo-note">每次运行前会自动清理 load 账号的历史报名，并把 S202 重置为 29/30；因此同一套数据可以反复测试。勾选“随机提交顺序”时每轮赢家可能不同；取消勾选则固定顺序，便于复现。CSV 只包含测试账号和测试密码；下载文件名固定为“并发测试账号数据.csv”，可直接替换项目里的 tests/datasets/并发测试账号数据.csv，一键运行测试会按文件行数自动调整压测人数。</p>
+      </section>
+    </div>
+
+    <section class="card demo-admin-card" style="margin-top:18px;">
+      <h2>独立命令行验证</h2>
+      <p>项目里已集成独立的并发测试，不经过本页面，直接从命令行走真实 HTTP 和 MySQL，逐条输出 7 项断言，用于复核并发行为并生成自动化证据。</p>
+      <ol class="demo-steps">
+        <li>在项目根目录打开命令行。</li>
+        <li>执行 <code>npm run concurrency -- --rounds 5</code>，连续跑 5 轮，每轮自动重置 S202。</li>
+        <li>观察每轮 7 条 PASS；赢家可能在张三和李四之间变化，但每轮都只有 1 人成功。</li>
+        <li>如果服务没启动，脚本会自动在 3111 端口拉起一个，跑完自动关闭。</li>
+      </ol>
+      <p class="demo-note">对应文件：<code>tests/concurrency-cli/并发报名测试.js</code>。测试逻辑与项目接口保持一致。</p>
+    </section>
+
+    <div id="loadTestResult" class="test-result" hidden></div>
+  </main>
+
+  <footer class="site-footer">在线培训报名系统 V2.3.0 · 并发测试台</footer>
+
+  <script src="/app.js"></script>
+  <script>
+    const state = {
+      admin: null,
+      s202: null,
+      running: false
+    };
+
+    function fail(error) {
+      if (error && error.status === 401) {
+        location.href = '/index.html';
+        return;
+      }
+      App.toast((error && error.message) || '操作失败', 'error');
+    }
+
+    function countValue() {
+      const value = Number(document.getElementById('loadCount').value);
+      if (!Number.isInteger(value) || value < 2 || value > 500) {
+        throw new Error('并发用户数必须为 2–500 的整数');
+      }
+      return value;
+    }
+
+    async function loadSeatStatus() {
+      const data = await App.api('/api/admin/db-status');
+      state.s202 = data.classes.find((item) => item.class_code === 'S202') || null;
+      const mount = document.getElementById('seatStatus');
+      if (!state.s202) {
+        mount.innerHTML = '<div class="demo-status-item"><strong>!</strong><span>S202 不存在</span></div>';
+        return;
+      }
+      const cls = state.s202;
+      mount.innerHTML = `
+        <div class="demo-status-item"><strong>${cls.booked}/${cls.capacity}</strong><span>已报名 / 容量</span></div>
+        <div class="demo-status-item"><strong>${Math.max(0, cls.remaining)}</strong><span>剩余名额</span></div>
+        <div class="demo-status-item"><strong>${cls.records}</strong><span>报名记录数</span></div>
+        <div class="demo-status-item"><strong>${cls.consistent ? '✓' : '!'}</strong><span>booked = records</span></div>
+        <div class="demo-status-item"><strong>${data.consistent ? '一致' : '异常'}</strong><span>全库一致性</span></div>
+      `;
+    }
+
+    async function resetS202(event) {
+      const button = event && event.currentTarget
+        ? event.currentTarget
+        : document.getElementById('resetSeatButton');
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = '重置中…';
+      try {
+        await App.api('/api/admin/reset', {
+          method: 'POST',
+          body: { classCode: 'S202', mode: 'normal' }
+        });
+        await loadSeatStatus();
+        App.toast('S202 已回退到 29/30，可以再次运行');
+      } catch (error) {
+        fail(error);
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+    function downloadCsv(csv) {
+      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '并发测试账号数据.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function prepareDataset() {
+      const button = document.getElementById('prepareDatasetButton');
+      const count = countValue();
+      button.disabled = true;
+      button.textContent = '生成中…';
+      try {
+        const data = await App.api('/api/admin/concurrency/dataset', {
+          method: 'POST',
+          body: { count }
+        });
+        downloadCsv(data.csv);
+        App.toast(`已生成 ${data.count} 个 load 学生账号，并下载 CSV`);
+      } catch (error) {
+        fail(error);
+      } finally {
+        button.disabled = false;
+        button.textContent = '生成并下载数据集 CSV';
+      }
+    }
+
+    async function runLoadTest() {
+      if (state.running) return;
+      const button = document.getElementById('runLoadTestButton');
+      const resultBox = document.getElementById('loadTestResult');
+      let count;
+      try {
+        count = countValue();
+      } catch (error) {
+        App.toast(error.message, 'error');
+        return;
+      }
+
+      state.running = true;
+      button.disabled = true;
+      button.textContent = `正在运行 ${count} 人并发…`;
+      resultBox.hidden = false;
+      resultBox.innerHTML = `
+        <div class="card demo-admin-card">
+          <h2>测试运行中</h2>
+          <p>正在准备 ${count} 个学生账号、重置 S202 为 29/30，并同步发起 ${count} 个报名请求。请稍候…</p>
+        </div>
+      `;
+
+      try {
+        const data = await App.api('/api/admin/concurrency/load-test', {
+          method: 'POST',
+          body: {
+            count,
+            delayMs: Number(document.getElementById('loadDelay').value) || 100,
+            shuffle: document.getElementById('shuffleOrder').checked
+          }
+        });
+        renderLoadResult(data);
+        await loadSeatStatus();
+        App.toast(data.verdict.pass ? '批量并发测试通过' : '批量并发测试未通过', data.verdict.pass ? 'success' : 'error');
+      } catch (error) {
+        resultBox.innerHTML = `
+          <div class="verdict fail">测试执行失败：${App.escapeHtml(error.message)}</div>
+        `;
+        fail(error);
+      } finally {
+        state.running = false;
+        button.disabled = false;
+        button.textContent = '重置并运行 N 人并发';
+      }
+    }
+
+    function renderLoadResult(data) {
+      const box = document.getElementById('loadTestResult');
+      box.hidden = false;
+
+      const summary = data.summary;
+      const finalState = data.finalState;
+      const total = data.scenario.userCount;
+      const successPct = total ? (summary.successCount / total) * 100 : 0;
+      const fullPct = total ? (summary.fullCount / total) * 100 : 0;
+      const otherPct = total ? (summary.otherFailures / total) * 100 : 0;
+      const winner = data.results.find((item) => item.success);
+
+      const rows = data.results.slice(0, 200).map((item) => `
+        <tr>
+          <td>${item.index}</td>
+          <td>${App.escapeHtml(item.studentNo)}</td>
+          <td>${App.escapeHtml(item.name || '')}</td>
+          <td>
+            <span class="demo-status-badge ${item.success ? 'ok' : 'fail'}">
+              ${item.success ? '成功' : '失败'}
+            </span>
+          </td>
+          <td>${item.httpStatus}${item.code ? ' · ' + App.escapeHtml(item.code) : ''}</td>
+          <td>${item.responseTimeMs} ms</td>
+          <td>${item.success
+            ? `<span class="reg-no-inline">${App.escapeHtml(item.regNo)}</span>`
+            : App.escapeHtml(item.message || '')}</td>
+        </tr>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="test-scenario">
+          <span class="pill">班次 ${App.escapeHtml(data.scenario.classCode)} · ${App.escapeHtml(data.scenario.className)}</span>
+          <span class="pill">并发用户 ${total}</span>
+          <span class="pill">容量 ${data.scenario.capacity}</span>
+          <span class="pill">初始 ${data.scenario.bookedBefore}/${data.scenario.capacity}</span>
+          <span class="pill">预期最终 ${data.scenario.expectedAfter}/${data.scenario.capacity}</span>
+          <span class="pill">${summary.randomized ? '提交顺序随机' : '提交顺序固定'}</span>
+        </div>
+
+        <div class="verdict ${data.verdict.pass ? 'pass' : 'fail'}">
+          ${data.verdict.pass ? '✓ 批量并发测试通过' : '✕ 批量并发测试未通过'} · ${App.escapeHtml(data.verdict.message)}
+        </div>
+
+        <div class="final-grid">
+          <div class="final-item"><strong>${summary.successCount}</strong><span>成功人数</span></div>
+          <div class="final-item"><strong>${summary.fullCount}</strong><span>CLASS_FULL</span></div>
+          <div class="final-item"><strong>${summary.otherFailures}</strong><span>其他失败</span></div>
+          <div class="final-item"><strong>${finalState.booked}/${finalState.capacity}</strong><span>最终报名人数</span></div>
+          <div class="final-item"><strong>${finalState.records}</strong><span>报名记录数</span></div>
+          <div class="final-item"><strong>${finalState.duplicateUsers + finalState.duplicatePhones}</strong><span>重复记录</span></div>
+          <div class="final-item"><strong>${summary.durationMs} ms</strong><span>并发阶段耗时</span></div>
+          <div class="final-item"><strong>${summary.throughput}</strong><span>请求 / 秒</span></div>
+          <div class="final-item"><strong>${summary.p95Ms} ms</strong><span>P95 响应</span></div>
+        </div>
+
+        <div class="load-distribution">
+          <span class="seg-ok" style="width:${successPct}%"></span>
+          <span class="seg-full" style="width:${fullPct}%"></span>
+          <span class="seg-other" style="width:${otherPct}%"></span>
+        </div>
+        <div class="load-legend">
+          <span><i class="ok"></i>成功 ${summary.successCount}</span>
+          <span><i class="full"></i>名额已满 ${summary.fullCount}</span>
+          <span><i class="other"></i>其他失败 ${summary.otherFailures}</span>
+          <span>P50 ${summary.p50Ms} ms · 平均 ${summary.averageMs} ms · 最大 ${summary.maxMs} ms</span>
+        </div>
+
+        ${winner ? `
+          <div class="card demo-admin-card" style="margin-top:16px;">
+            <h2>成功抢到名额的请求</h2>
+            <p><strong>${App.escapeHtml(winner.studentNo)} · ${App.escapeHtml(winner.name)}</strong> 获得报名号
+              <span class="reg-no-inline">${App.escapeHtml(winner.regNo)}</span>，其余 ${summary.fullCount} 个请求收到 CLASS_FULL。</p>
+          </div>
+        ` : ''}
+
+        <div class="card demo-admin-card" style="margin-top:16px;">
+          <div class="card-title-row">
+            <h2>请求明细</h2>
+            <span class="muted">显示前 ${Math.min(200, data.results.length)} 条，共 ${data.results.length} 条</span>
+          </div>
+          <div class="load-result-table">
+            <table>
+              <thead>
+                <tr><th>#</th><th>学号</th><th>姓名</th><th>结果</th><th>HTTP / 错误码</th><th>响应</th><th>报名号 / 说明</th></tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="7" class="load-table-empty">暂无结果</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="demo-note">
+          本轮测试已自动把 S202 重置为 29/30；测试结束时为 ${finalState.booked}/${finalState.capacity}。
+          点击“回退到 29/30”即可再运行一次。测试数据集：${data.dataset.total} 个 load 账号，测试密码 ${App.escapeHtml(data.dataset.demoPassword)}。
+        </p>
+      `;
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('resetSeatButton').addEventListener('click', resetS202);
+    document.getElementById('resetAfterLoadButton').addEventListener('click', resetS202);
+    document.getElementById('refreshSeatButton').addEventListener('click', () => {
+      loadSeatStatus().then(() => App.toast('S202 状态已刷新')).catch(fail);
+    });
+    document.getElementById('prepareDatasetButton').addEventListener('click', prepareDataset);
+    document.getElementById('runLoadTestButton').addEventListener('click', runLoadTest);
+
+    (async function init() {
+      state.admin = await App.requireUser('admin');
+      if (!state.admin) return;
+      App.renderHeader(state.admin, 'admin');
+      try {
+        await loadSeatStatus();
+      } catch (error) {
+        fail(error);
+      }
+    })();
+  </script>
+</body>
+</html>
