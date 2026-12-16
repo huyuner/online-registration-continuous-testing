@@ -4,6 +4,16 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      ct_variant:
+        description: "CT_VARIANT (baseline/seeded/repaired)"
+        required: true
+        default: baseline
+        type: choice
+        options:
+          - baseline
+          - seeded
+          - repaired
 
 permissions:
   contents: read
@@ -31,7 +41,7 @@ jobs:
       DB_USER: reg_app
       DB_PASSWORD: RegApp_2026
       DB_NAME: online_registration
-      CT_VARIANT: baseline
+      CT_VARIANT: ${{ inputs.ct_variant || 'baseline' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

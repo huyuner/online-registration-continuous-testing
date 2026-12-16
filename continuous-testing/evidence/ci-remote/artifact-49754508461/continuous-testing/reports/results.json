@@ -1,0 +1,741 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+      "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "tests/10-continuous.spec.ts",
+      "tests/11-localization.spec.ts",
+      "--project=chromium"
+    ],
+    "configFile": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/playwright.config.ts",
+    "rootDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/huyuner/online-registration-continuous-testing/commit/42056ddb1a36c786ccb7090b3d73498f5109c212",
+        "commitHash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+        "buildHref": "https://github.com/huyuner/online-registration-continuous-testing/actions/runs/49754508461"
+      },
+      "gitCommit": {
+        "shortHash": "42056dd",
+        "hash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+        "subject": "Add continuous testing framework and V2.3.0 updates for lectures 14-16",
+        "body": "Add continuous testing framework and V2.3.0 updates for lectures 14-16\n",
+        "author": {
+          "name": "huyuner",
+          "email": "huyuner@users.noreply.github.com",
+          "time": 1797409874000
+        },
+        "committer": {
+          "name": "huyuner",
+          "email": "huyuner@users.noreply.github.com",
+          "time": 1797409874000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/huyuner/online-registration-continuous-testing/commit/42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "commitHash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "buildHref": "https://github.com/huyuner/online-registration-continuous-testing/actions/runs/49754508461"
+          },
+          "gitCommit": {
+            "shortHash": "42056dd",
+            "hash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "subject": "Add continuous testing framework and V2.3.0 updates for lectures 14-16",
+            "body": "Add continuous testing framework and V2.3.0 updates for lectures 14-16\n",
+            "author": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "committer": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/huyuner/online-registration-continuous-testing/commit/42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "commitHash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "buildHref": "https://github.com/huyuner/online-registration-continuous-testing/actions/runs/49754508461"
+          },
+          "gitCommit": {
+            "shortHash": "42056dd",
+            "hash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "subject": "Add continuous testing framework and V2.3.0 updates for lectures 14-16",
+            "body": "Add continuous testing framework and V2.3.0 updates for lectures 14-16\n",
+            "author": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "committer": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/huyuner/online-registration-continuous-testing/commit/42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "commitHash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "buildHref": "https://github.com/huyuner/online-registration-continuous-testing/actions/runs/49754508461"
+          },
+          "gitCommit": {
+            "shortHash": "42056dd",
+            "hash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "subject": "Add continuous testing framework and V2.3.0 updates for lectures 14-16",
+            "body": "Add continuous testing framework and V2.3.0 updates for lectures 14-16\n",
+            "author": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "committer": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/huyuner/online-registration-continuous-testing/commit/42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "commitHash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "buildHref": "https://github.com/huyuner/online-registration-continuous-testing/actions/runs/49754508461"
+          },
+          "gitCommit": {
+            "shortHash": "42056dd",
+            "hash": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+            "subject": "Add continuous testing framework and V2.3.0 updates for lectures 14-16",
+            "body": "Add continuous testing framework and V2.3.0 updates for lectures 14-16\n",
+            "author": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "committer": {
+              "name": "huyuner",
+              "email": "huyuner@users.noreply.github.com",
+              "time": 1797409874000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/tests",
+        "snapshotDir": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 10000,
+          "navigationTimeout": 15000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.js",
+      "cwd": "..",
+      "url": "http://127.0.0.1:3000/api/health",
+      "reuseExistingServer": false,
+      "env": {
+        "SHELL": "/bin/bash",
+        "DB_PASSWORD": "RegApp_2026",
+        "SELENIUM_JAR_PATH": "/usr/share/java/selenium-server.jar",
+        "GITHUB_WORKSPACE": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing",
+        "JAVA_HOME_11_X64": "/usr/lib/jvm/temurin-11-jdk-amd64",
+        "JAVA_HOME_25_X64": "/usr/lib/jvm/temurin-25-jdk-amd64",
+        "GITHUB_PATH": "/home/runner/work/_temp/_runner_file_commands/add_path_13c84a45-c784-4eee-a801-90b2528c9581",
+        "GITHUB_ACTION": "__run_5",
+        "JAVA_HOME": "/usr/lib/jvm/temurin-25-jdk-amd64",
+        "GITHUB_RUN_NUMBER": "1",
+        "RUNNER_NAME": "GitHub Actions 1000000081",
+        "GRADLE_HOME": "/usr/share/gradle-9.9.3",
+        "GITHUB_REPOSITORY_OWNER_ID": "200540277",
+        "ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE": "/opt/actionarchivecache",
+        "XDG_CONFIG_HOME": "/home/runner/.config",
+        "MEMORY_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "ANT_HOME": "/usr/share/ant",
+        "GITHUB_TRIGGERING_ACTOR": "huyuner",
+        "GITHUB_REF_TYPE": "branch",
+        "HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS": "3650",
+        "ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED": "1",
+        "ANDROID_NDK": "/usr/local/lib/android/sdk/ndk/27.3.13750724",
+        "BOOTSTRAP_HASKELL_NONINTERACTIVE": "1",
+        "PWD": "/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing",
+        "PIPX_BIN_DIR": "/opt/pipx_bin",
+        "LOGNAME": "runner",
+        "GITHUB_ARTIFACTS_LIST": "/home/runner/work/_temp/_runner_file_commands/artifacts_list_13c84a45-c784-4eee-a801-90b2528c9581",
+        "GITHUB_REPOSITORY_ID": "1498944331",
+        "GITHUB_ACTIONS": "true",
+        "USE_BAZEL_FALLBACK_VERSION": "silent:",
+        "ANDROID_NDK_LATEST_HOME": "/usr/local/lib/android/sdk/ndk/30.0.16248370",
+        "SYSTEMD_EXEC_PID": "1778",
+        "GITHUB_SHA": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+        "GITHUB_WORKFLOW_REF": "huyuner/online-registration-continuous-testing/.github/workflows/quality.yml@refs/heads/main",
+        "POWERSHELL_DISTRIBUTION_CHANNEL": "GitHub-Actions-Linux",
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "DB_PORT": "3306",
+        "DOTNET_MULTILEVEL_LOOKUP": "0",
+        "GOROOT_1_27_X64": "/opt/hostedtoolcache/go/1.27.4/x64",
+        "GITHUB_REF": "refs/heads/main",
+        "RUNNER_OS": "Linux",
+        "DB_USER": "reg_app",
+        "GITHUB_REF_PROTECTED": "false",
+        "HOME": "/home/runner",
+        "GITHUB_API_URL": "https://api.github.com",
+        "LANG": "C.UTF-8",
+        "GOROOT_1_25_X64": "/opt/hostedtoolcache/go/1.25.14/x64",
+        "RUNNER_TRACKING_ID": "github_a38443bd-a32d-4aed-acf6-3ecbb32fa1c3",
+        "RUNNER_ARCH": "X64",
+        "MEMORY_PRESSURE_WATCH": "/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure",
+        "RUNNER_TEMP": "/home/runner/work/_temp",
+        "GITHUB_STATE": "/home/runner/work/_temp/_runner_file_commands/save_state_13c84a45-c784-4eee-a801-90b2528c9581",
+        "EDGEWEBDRIVER": "/usr/local/share/edge_driver",
+        "JAVA_HOME_21_X64": "/usr/lib/jvm/temurin-21-jdk-amd64",
+        "GITHUB_ENV": "/home/runner/work/_temp/_runner_file_commands/set_env_13c84a45-c784-4eee-a801-90b2528c9581",
+        "GITHUB_EVENT_PATH": "/home/runner/work/_temp/_github_workflow/event.json",
+        "INVOCATION_ID": "4812805f708b469e8985079a3b89dd8e",
+        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_RUN_ID": "49754508461",
+        "JAVA_HOME_17_X64": "/usr/lib/jvm/temurin-17-jdk-amd64",
+        "ANDROID_NDK_HOME": "/usr/local/lib/android/sdk/ndk/27.3.13750724",
+        "GITHUB_STEP_SUMMARY": "/home/runner/work/_temp/_runner_file_commands/step_summary_13c84a45-c784-4eee-a801-90b2528c9581",
+        "HOMEBREW_NO_AUTO_UPDATE": "1",
+        "GITHUB_ACTOR": "huyuner",
+        "NVM_DIR": "/home/runner/.nvm",
+        "SGX_AESM_ADDR": "1",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "ANDROID_HOME": "/usr/local/lib/android/sdk",
+        "GITHUB_GRAPHQL_URL": "https://api.github.com/graphql",
+        "ACCEPT_EULA": "Y",
+        "DB_HOST": "127.0.0.1",
+        "USER": "runner",
+        "PSModulePath": "/root/.local/share/powershell/Modules:/usr/local/share/powershell/Modules:/opt/microsoft/powershell/7/Modules:/usr/share/az_15.6.1",
+        "GITHUB_SERVER_URL": "https://github.com",
+        "PIPX_HOME": "/opt/pipx",
+        "GECKOWEBDRIVER": "/usr/local/share/gecko_driver",
+        "CHROMEWEBDRIVER": "/usr/local/share/chromedriver-linux64",
+        "SHLVL": "1",
+        "ANDROID_SDK_ROOT": "/usr/local/lib/android/sdk",
+        "VCPKG_INSTALLATION_ROOT": "/usr/local/share/vcpkg",
+        "GITHUB_ACTOR_ID": "200540277",
+        "ACTIONS_ORCHESTRATION_ID": "6713a7e4-353b-82dc-8dfe-99c7cde1ea0b.verify.__default",
+        "RUNNER_TOOL_CACHE": "/opt/hostedtoolcache",
+        "ImageVersion": "20261129.15.1",
+        "DOTNET_NOLOGO": "1",
+        "GITHUB_ARTIFACTS": "/home/runner/work/_temp/_runner_file_commands/artifacts_13c84a45-c784-4eee-a801-90b2528c9581",
+        "GITHUB_WORKFLOW_SHA": "42056ddb1a36c786ccb7090b3d73498f5109c212",
+        "GITHUB_REF_NAME": "main",
+        "GITHUB_JOB": "verify",
+        "DB_NAME": "online_registration",
+        "XDG_RUNTIME_DIR": "/run/user/1001",
+        "AZURE_EXTENSION_DIR": "/opt/az/azcliextensions",
+        "GOROOT_1_26_X64": "/opt/hostedtoolcache/go/1.26.11/x64",
+        "GITHUB_REPOSITORY": "huyuner/online-registration-continuous-testing",
+        "CHROME_BIN": "/usr/bin/google-chrome",
+        "ANDROID_NDK_ROOT": "/usr/local/lib/android/sdk/ndk/27.3.13750724",
+        "GITHUB_RETENTION_DAYS": "90",
+        "JOURNAL_STREAM": "10:15130",
+        "RUNNER_WORKSPACE": "/home/runner/work/online-registration-continuous-testing",
+        "GITHUB_ACTION_REPOSITORY": "",
+        "HCA_CLOUD_PROVIDER": "azure",
+        "PATH": "/opt/hostedtoolcache/node/22.23.5/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+        "CT_VARIANT": "baseline",
+        "GITHUB_BASE_REF": "",
+        "GHCUP_INSTALL_BASE_PREFIX": "/usr/local",
+        "CI": "true",
+        "SWIFT_PATH": "/usr/share/swift/usr/bin",
+        "ImageOS": "ubuntu26",
+        "GITHUB_REPOSITORY_OWNER": "huyuner",
+        "GITHUB_HEAD_REF": "",
+        "GITHUB_ACTION_REF": "",
+        "ENABLE_RUNNER_TRACING": "true",
+        "GITHUB_WORKFLOW": "Registration continuous testing quality gate",
+        "DEBIAN_FRONTEND": "noninteractive",
+        "GITHUB_OUTPUT": "/home/runner/work/_temp/_runner_file_commands/set_output_13c84a45-c784-4eee-a801-90b2528c9581",
+        "AGENT_TOOLSDIRECTORY": "/opt/hostedtoolcache",
+        "_": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "CT_MODE": "1",
+        "BROWSERSLIST_IGNORE_OLD_DATA": "true"
+      },
+      "timeout": 30000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "10-continuous.spec.ts",
+      "file": "10-continuous.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "第十四至十六讲：持续测试新增用例",
+          "file": "10-continuous.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_STU_01 [UI][REQ-09] 报名成功页手机号脱敏且源码不含完整手机号",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:34:58.308Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-bff287948c390c2e0ae8",
+              "file": "10-continuous.spec.ts",
+              "line": 15,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_02 [HTTP][REQ-09] 成功响应与学生“我的报名”脱敏，管理员保持原值",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 140,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:01.283Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-e239525da547c79de0f9",
+              "file": "10-continuous.spec.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_03 [UI][REQ-02] 注册页拒绝 12 开头手机号",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 666,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:01.430Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-6b3ed606b2e9f5c7bd55",
+              "file": "10-continuous.spec.ts",
+              "line": 62,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_04 [HTTP][REQ-01] 注册接口拒绝 1 字姓名",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:02.109Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-b2bc1e63065928a5acf5",
+              "file": "10-continuous.spec.ts",
+              "line": 75,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_05 [HTTP][REQ-02] 注册接口拒绝 12 开头手机号",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:02.126Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-ad2dd53106f74161a263",
+              "file": "10-continuous.spec.ts",
+              "line": 91,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_06 [UI][REQ-01] 注册页拒绝 1 字姓名",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 731,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:02.141Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-60c69835715313f37d2c",
+              "file": "10-continuous.spec.ts",
+              "line": 106,
+              "column": 7
+            },
+            {
+              "title": "TC_STU_07 [UI][REQ-06] 未同意报名须知时不能提交报名",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1418,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:02.883Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7a2ef51cfada7ac1f67f-1f5e0a1e8e4400060529",
+              "file": "10-continuous.spec.ts",
+              "line": 118,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11-localization.spec.ts",
+      "file": "11-localization.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "REQ-08 本地化组件",
+          "file": "11-localization.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC_LOC_01 [UI][REQ-08] zh-CN / Asia/Shanghai 390px 显示与布局",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 340,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:04.327Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "117faee75f1efdb6c9d7-8ae58c99decb5f2b6bb2",
+              "file": "11-localization.spec.ts",
+              "line": 11,
+              "column": 7
+            },
+            {
+              "title": "TC_LOC_02 [UI][REQ-08] en-US / America/New_York 390px 显示与布局",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 337,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T08:35:04.678Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "117faee75f1efdb6c9d7-6fb0835ca8e6f2a1c9f1",
+              "file": "11-localization.spec.ts",
+              "line": 35,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T08:34:56.867Z",
+    "duration": 8217.793,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
