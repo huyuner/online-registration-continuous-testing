@@ -1,0 +1,88 @@
+{
+  "pass": true,
+  "scope": "自动化门禁，不代替人工缺陷与风险审核",
+  "total": 9,
+  "planned": 9,
+  "required": 9,
+  "firstPass": 9,
+  "firstPassRate": 1,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "globalErrors": 0,
+  "reasons": [],
+  "tests": [
+    {
+      "id": "TC_STU_01",
+      "title": "TC_STU_01 [UI][REQ-09] 报名成功页手机号脱敏且源码不含完整手机号",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_STU_02",
+      "title": "TC_STU_02 [HTTP][REQ-09] 成功响应与学生“我的报名”脱敏，管理员保持原值",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_STU_03",
+      "title": "TC_STU_03 [UI][REQ-02] 注册页拒绝 12 开头手机号",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_STU_04",
+      "title": "TC_STU_04 [HTTP][REQ-01] 注册接口拒绝 1 字姓名",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_STU_05",
+      "title": "TC_STU_05 [HTTP][REQ-02] 注册接口拒绝 12 开头手机号",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_STU_06",
+      "title": "TC_STU_06 [UI][REQ-01] 注册页拒绝 1 字姓名",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_STU_07",
+      "title": "TC_STU_07 [UI][REQ-06] 未同意报名须知时不能提交报名",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_LOC_01",
+      "title": "TC_LOC_01 [UI][REQ-08] zh-CN / Asia/Shanghai 390px 显示与布局",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    },
+    {
+      "id": "TC_LOC_02",
+      "title": "TC_LOC_02 [UI][REQ-08] en-US / America/New_York 390px 显示与布局",
+      "project": "chromium",
+      "status": "expected",
+      "first": "passed",
+      "attempts": 1
+    }
+  ]
+}

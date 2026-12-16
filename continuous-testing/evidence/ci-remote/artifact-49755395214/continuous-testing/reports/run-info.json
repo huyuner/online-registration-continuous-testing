@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-16T08:40:04.753Z",
+  "node": "v22.23.5",
+  "os": "linux 7.0.0-1020-azure",
+  "variant": "seeded",
+  "unitPass": true,
+  "typecheckPass": true,
+  "playwrightExit": 1,
+  "gateExit": 1,
+  "workers": 1,
+  "retries": 0,
+  "requiredCases": 9,
+  "sourceSha256": {
+    "lib/validators.js": "1c1f41a7752d34e2e521d6ae5bbe56dc84e094ae40eb89e7a729bc873aee6ff0",
+    "lib/format.js": "424f6eba410913954aa7ab0042d12d03aad383b3b0b7918d9cc8e53c196c3460",
+    "server.js": "28ee9b60eb34e3652e7161fc3a8722262e6e69101db21f1f0de0982d45841333",
+    "public/app.js": "74659417b71839906a4f37e6222ab0abb5e745eac1be793a6d6a8211c4b5868a",
+    "public/register.html": "7b8844f1b082edc1c3bf9c8857a1eabe7c366ec2ba29aa8c1f8b37607e50938c",
+    "public/course.html": "326b4cd80aeef1169cae7286a105194ee4f505a3e77eaad6fc40b31be320cf12",
+    "public/localization.html": "8c329ca76feeb299130491671e5d4cff952737839d4fc0f29b1a9751fb7f867f"
+  }
+}

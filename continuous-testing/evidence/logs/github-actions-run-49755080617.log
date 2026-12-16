@@ -1,0 +1,755 @@
+verify	Set up job	﻿2026-12-16T08:37:10.1510016Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-16T08:37:10.1581433Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-16T08:37:10.1582466Z Hosted Compute Agent
+verify	Set up job	2026-12-16T08:37:10.1583738Z Version: 20261111.635
+verify	Set up job	2026-12-16T08:37:10.1584548Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	Set up job	2026-12-16T08:37:10.1585467Z Build Date: 2026-11-11T01:49:01Z
+verify	Set up job	2026-12-16T08:37:10.1586351Z Worker ID: {ba52ad51-d16b-4d5a-b284-86b888bd378d}
+verify	Set up job	2026-12-16T08:37:10.1587255Z Region: eastus2
+verify	Set up job	2026-12-16T08:37:10.1588156Z Cloud: Azure
+verify	Set up job	2026-12-16T08:37:10.1588800Z ##[endgroup]
+verify	Set up job	2026-12-16T08:37:10.1590609Z ##[group]Operating System
+verify	Set up job	2026-12-16T08:37:10.1591401Z Ubuntu
+verify	Set up job	2026-12-16T08:37:10.1592080Z 26.04.1
+verify	Set up job	2026-12-16T08:37:10.1592792Z LTS
+verify	Set up job	2026-12-16T08:37:10.1593444Z ##[endgroup]
+verify	Set up job	2026-12-16T08:37:10.1594090Z ##[group]Runner Image
+verify	Set up job	2026-12-16T08:37:10.1594934Z Image: ubuntu-26.04
+verify	Set up job	2026-12-16T08:37:10.1595675Z Version: 20261129.15.1
+verify	Set up job	2026-12-16T08:37:10.1597072Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+verify	Set up job	2026-12-16T08:37:10.1620122Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+verify	Set up job	2026-12-16T08:37:10.1621387Z ##[endgroup]
+verify	Set up job	2026-12-16T08:37:10.1622852Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-16T08:37:10.1625316Z Contents: read
+verify	Set up job	2026-12-16T08:37:10.1626206Z Metadata: read
+verify	Set up job	2026-12-16T08:37:10.1626899Z ##[endgroup]
+verify	Set up job	2026-12-16T08:37:10.1629556Z Secret source: Actions
+verify	Set up job	2026-12-16T08:37:10.1630819Z Cache mode: write
+verify	Set up job	2026-12-16T08:37:10.1631724Z Prepare workflow directory
+verify	Set up job	2026-12-16T08:37:10.3016906Z Prepare all required actions
+verify	Set up job	2026-12-16T08:37:10.3105807Z Getting action download info
+verify	Set up job	2026-12-16T08:37:10.6774940Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	Set up job	2026-12-16T08:37:10.7778257Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+verify	Set up job	2026-12-16T08:37:10.9534195Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+verify	Set up job	2026-12-16T08:37:11.2393450Z Complete job name: verify
+verify	Initialize containers	﻿2026-12-16T08:37:11.2914761Z ##[group]Checking docker version
+verify	Initialize containers	2026-12-16T08:37:11.2926007Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+verify	Initialize containers	2026-12-16T08:37:11.3868983Z '1.54'
+verify	Initialize containers	2026-12-16T08:37:11.3893040Z Docker daemon API version: '1.54'
+verify	Initialize containers	2026-12-16T08:37:11.3893879Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+verify	Initialize containers	2026-12-16T08:37:11.4071962Z '1.54'
+verify	Initialize containers	2026-12-16T08:37:11.4089307Z Docker client API version: '1.54'
+verify	Initialize containers	2026-12-16T08:37:11.4095041Z ##[endgroup]
+verify	Initialize containers	2026-12-16T08:37:11.4097227Z ##[group]Clean up resources from previous jobs
+verify	Initialize containers	2026-12-16T08:37:11.4102229Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=d55301"
+verify	Initialize containers	2026-12-16T08:37:11.4260852Z ##[command]/usr/bin/docker network prune --force --filter "label=d55301"
+verify	Initialize containers	2026-12-16T08:37:11.4423468Z ##[endgroup]
+verify	Initialize containers	2026-12-16T08:37:11.4424093Z ##[group]Create local container network
+verify	Initialize containers	2026-12-16T08:37:11.4433370Z ##[command]/usr/bin/docker network create --label d55301 github_network_f3d3c0da52a24f3f9fa1f14a4f779423
+verify	Initialize containers	2026-12-16T08:37:11.5128257Z 17b87be1f2d74381de2e9c39deba495d4a6cf7f6e4299f33040fef34bce9cb0b
+verify	Initialize containers	2026-12-16T08:37:11.5146720Z ##[endgroup]
+verify	Initialize containers	2026-12-16T08:37:11.5170363Z ##[group]Starting mysql service container
+verify	Initialize containers	2026-12-16T08:37:11.5188721Z ##[command]/usr/bin/docker pull mysql:8.0
+verify	Initialize containers	2026-12-16T08:37:12.7359518Z 8.0: Pulling from library/mysql
+verify	Initialize containers	2026-12-16T08:37:12.8928773Z edf85873f64e: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8932495Z 96d30d9fbee8: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8932958Z 6ef6c7b50a93: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8933351Z 4c8a3e0d4e4b: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8933787Z a63160a5eda1: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8937289Z e3e5d1ac74c1: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8938344Z 0d74d296605b: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8939396Z 297d04cfe470: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8939966Z 49ec2dab01d9: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8940342Z 7534d1db9f8d: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.8941131Z ab24264a27e9: Pulling fs layer
+verify	Initialize containers	2026-12-16T08:37:12.9594370Z ab24264a27e9: Download complete
+verify	Initialize containers	2026-12-16T08:37:12.9602172Z 96d30d9fbee8: Download complete
+verify	Initialize containers	2026-12-16T08:37:12.9606289Z 6ef6c7b50a93: Download complete
+verify	Initialize containers	2026-12-16T08:37:12.9614324Z 4c8a3e0d4e4b: Download complete
+verify	Initialize containers	2026-12-16T08:37:13.0625910Z e3e5d1ac74c1: Download complete
+verify	Initialize containers	2026-12-16T08:37:13.0652640Z 297d04cfe470: Download complete
+verify	Initialize containers	2026-12-16T08:37:13.0672379Z 7534d1db9f8d: Download complete
+verify	Initialize containers	2026-12-16T08:37:13.1624569Z 0d74d296605b: Download complete
+verify	Initialize containers	2026-12-16T08:37:13.1634371Z 796812c73292: Download complete
+verify	Initialize containers	2026-12-16T08:37:13.5579579Z af166387641d: Download complete
+verify	Initialize containers	2026-12-16T08:37:14.6566254Z edf85873f64e: Download complete
+verify	Initialize containers	2026-12-16T08:37:15.6568020Z a63160a5eda1: Download complete
+verify	Initialize containers	2026-12-16T08:37:15.8577009Z 49ec2dab01d9: Download complete
+verify	Initialize containers	2026-12-16T08:37:16.9585743Z 6ef6c7b50a93: Pull complete
+verify	Initialize containers	2026-12-16T08:37:16.9665964Z edf85873f64e: Pull complete
+verify	Initialize containers	2026-12-16T08:37:17.0650603Z e3e5d1ac74c1: Pull complete
+verify	Initialize containers	2026-12-16T08:37:17.1619438Z 297d04cfe470: Pull complete
+verify	Initialize containers	2026-12-16T08:37:17.1638618Z 0d74d296605b: Pull complete
+verify	Initialize containers	2026-12-16T08:37:17.4617818Z 4c8a3e0d4e4b: Pull complete
+verify	Initialize containers	2026-12-16T08:37:18.1619308Z 7534d1db9f8d: Pull complete
+verify	Initialize containers	2026-12-16T08:37:18.1632326Z a63160a5eda1: Pull complete
+verify	Initialize containers	2026-12-16T08:37:22.5616016Z 49ec2dab01d9: Pull complete
+verify	Initialize containers	2026-12-16T08:37:23.0584250Z ab24264a27e9: Pull complete
+verify	Initialize containers	2026-12-16T08:37:23.1574512Z 96d30d9fbee8: Pull complete
+verify	Initialize containers	2026-12-16T08:37:23.2676495Z Digest: sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+verify	Initialize containers	2026-12-16T08:37:23.2677390Z Status: Downloaded newer image for mysql:8.0
+verify	Initialize containers	2026-12-16T08:37:23.2714027Z docker.io/library/mysql:8.0
+verify	Initialize containers	2026-12-16T08:37:23.2915632Z ##[command]/usr/bin/docker create --name b4f613f2e94b4fc48b82b40e05f65766_mysql80_2ea530 --label d55301 --network github_network_f3d3c0da52a24f3f9fa1f14a4f779423 --network-alias mysql -p 3306:3306 --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot" --health-interval=5s --health-timeout=5s --health-retries=20 -e "MYSQL_ALLOW_EMPTY_PASSWORD=yes" -e "MYSQL_DATABASE=online_registration" -e "MYSQL_USER=reg_app" -e "MYSQL_PASSWORD=RegApp_2026" -e GITHUB_ACTIONS=true -e CI=true mysql:8.0
+verify	Initialize containers	2026-12-16T08:37:31.7338326Z 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:31.7363577Z ##[command]/usr/bin/docker start 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:31.9800061Z 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:31.9826252Z ##[command]/usr/bin/docker ps --all --filter id=078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+verify	Initialize containers	2026-12-16T08:37:32.0142345Z 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d Up Less than a second (health: starting)
+verify	Initialize containers	2026-12-16T08:37:32.0184119Z ##[command]/usr/bin/docker port 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:32.0388888Z 3306/tcp -> 0.0.0.0:3306
+verify	Initialize containers	2026-12-16T08:37:32.0397030Z 3306/tcp -> [::]:3306
+verify	Initialize containers	2026-12-16T08:37:32.0438374Z ##[endgroup]
+verify	Initialize containers	2026-12-16T08:37:32.0448044Z ##[group]Waiting for all services to be ready
+verify	Initialize containers	2026-12-16T08:37:32.0462570Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:32.0643225Z starting
+verify	Initialize containers	2026-12-16T08:37:32.0961655Z mysql service is starting, waiting 2 seconds before checking again.
+verify	Initialize containers	2026-12-16T08:37:34.0971533Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:34.1228790Z starting
+verify	Initialize containers	2026-12-16T08:37:34.1249433Z mysql service is starting, waiting 4 seconds before checking again.
+verify	Initialize containers	2026-12-16T08:37:38.3379191Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:38.3610527Z starting
+verify	Initialize containers	2026-12-16T08:37:38.3636386Z mysql service is starting, waiting 7 seconds before checking again.
+verify	Initialize containers	2026-12-16T08:37:46.0778470Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Initialize containers	2026-12-16T08:37:46.0922912Z healthy
+verify	Initialize containers	2026-12-16T08:37:46.0946686Z mysql service is healthy.
+verify	Initialize containers	2026-12-16T08:37:46.0947769Z ##[endgroup]
+verify	Run actions/checkout@v4	﻿2026-12-16T08:37:46.1254044Z ##[group]Run actions/checkout@v4
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1254495Z with:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1254754Z   repository: huyuner/online-registration-continuous-testing
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1256850Z   token: ***
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1257026Z   ssh-strict: true
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1257196Z   ssh-user: git
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1257373Z   persist-credentials: true
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1257798Z   clean: true
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1258017Z   sparse-checkout-cone-mode: true
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1258231Z   fetch-depth: 1
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1258416Z   fetch-tags: false
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1258590Z   show-progress: true
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1258764Z   lfs: false
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1258922Z   submodules: false
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1259094Z   set-safe-directory: true
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1259290Z   allow-unsafe-pr-checkout: false
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1259689Z env:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1259847Z   DB_HOST: 127.0.0.1
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1260016Z   DB_PORT: 3306
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1260171Z   DB_USER: reg_app
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1260337Z   DB_PASSWORD: RegApp_2026
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1260600Z   DB_NAME: online_registration
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1260794Z   CT_VARIANT: baseline
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.1260962Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5288003Z Syncing repository: huyuner/online-registration-continuous-testing
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5289907Z ##[group]Getting Git version info
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5290699Z Working directory is '/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing'
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5292059Z [command]/usr/bin/git version
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5905782Z git version 2.56.1
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5949640Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5958858Z Temporarily overriding HOME='/home/runner/work/_temp/be55f73d-a96a-4237-a5af-6d06a94b1bc3' before making global git config changes
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5981884Z Adding repository directory to the temporary git global config as a safe directory
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.5983216Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6077137Z Deleting the contents of '/home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing'
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6078750Z ##[group]Initializing the repository
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6079644Z [command]/usr/bin/git init /home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6186759Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6188351Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6189552Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6190492Z hint: call:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6207847Z hint:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6217045Z hint: 	git config --global init.defaultBranch <name>
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6217749Z hint:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6218328Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6219124Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6219734Z hint:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6220108Z hint: 	git branch -m <name>
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6220522Z hint:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6221055Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6222653Z Initialized empty Git repository in /home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing/.git/
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6225074Z [command]/usr/bin/git remote add origin https://github.com/huyuner/online-registration-continuous-testing
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6308828Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6309481Z ##[group]Disabling automatic garbage collection
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6310112Z [command]/usr/bin/git config --local gc.auto 0
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6361004Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6361689Z ##[group]Setting up auth
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6362929Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.6419365Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7017014Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7053558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7335746Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7381251Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7630774Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7672377Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7673341Z ##[group]Fetching the repository
+verify	Run actions/checkout@v4	2026-12-16T08:37:46.7681860Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +679f821870f89ca3c8b743f070d703dd42f1fd0b:refs/remotes/origin/main
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4139540Z From https://github.com/huyuner/online-registration-continuous-testing
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4140466Z  * [new ref]         679f821870f89ca3c8b743f070d703dd42f1fd0b -> origin/main
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4143533Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4144155Z ##[group]Determining the checkout info
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4148390Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4152946Z [command]/usr/bin/git sparse-checkout disable
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4203567Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4232281Z ##[group]Checking out the ref
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4246113Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.4991819Z Switched to a new branch 'main'
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.5000754Z branch 'main' set up to track 'origin/main'.
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.5011391Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.5615825Z [command]/usr/bin/git log -1 --format=%H
+verify	Run actions/checkout@v4	2026-12-16T08:37:47.5635685Z 679f821870f89ca3c8b743f070d703dd42f1fd0b
+verify	Run actions/setup-node@v4	﻿2026-12-16T08:37:47.5855659Z ##[group]Run actions/setup-node@v4
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5855901Z with:
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5856061Z   node-version: 22
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5856249Z   cache: npm
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5856420Z   always-auth: false
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5856595Z   check-latest: false
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5858673Z   token: ***
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5858838Z env:
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5858984Z   DB_HOST: 127.0.0.1
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5859153Z   DB_PORT: 3306
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5859320Z   DB_USER: reg_app
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5859497Z   DB_PASSWORD: RegApp_2026
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5859696Z   DB_NAME: online_registration
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5859895Z   CT_VARIANT: baseline
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.5860066Z ##[endgroup]
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.7134388Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.7137817Z (node:2610) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.7138899Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Run actions/setup-node@v4	2026-12-16T08:37:47.7140529Z ##[group]Environment details
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.2448966Z node: v22.23.5
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.2452654Z npm: 10.9.9
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.2454145Z yarn: 1.22.22
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.2455526Z ##[endgroup]
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.2465394Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.3648781Z /home/runner/.npm
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.4575301Z Cache hit for: node-cache-Linux-x64-npm-89a6e46c9baf6913e312dde96e67615b2ae16c818c64798fb2c88e9cf9ffb278
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.4714212Z (node:2610) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.7063602Z Received 12671536 of 12671536 (100.0%), 63.6 MBs/sec
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.7064511Z Cache Size: ~12 MB (12671536 B)
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.7086337Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1ba52216-b1f0-489c-9299-cdf46cf9dea0/cache.tzst -P -C /home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing --use-compress-program unzstd
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.7548435Z Cache restored successfully
+verify	Run actions/setup-node@v4	2026-12-16T08:37:48.7558738Z Cache restored from key: node-cache-Linux-x64-npm-89a6e46c9baf6913e312dde96e67615b2ae16c818c64798fb2c88e9cf9ffb278
+verify	Install root dependencies	﻿2026-12-16T08:37:48.7737315Z ##[group]Run npm ci
+verify	Install root dependencies	2026-12-16T08:37:48.7737777Z ^[[36;1mnpm ci^[[0m
+verify	Install root dependencies	2026-12-16T08:37:48.7777009Z shell: /usr/bin/bash -e {0}
+verify	Install root dependencies	2026-12-16T08:37:48.7777344Z env:
+verify	Install root dependencies	2026-12-16T08:37:48.7777763Z   DB_HOST: 127.0.0.1
+verify	Install root dependencies	2026-12-16T08:37:48.7778028Z   DB_PORT: 3306
+verify	Install root dependencies	2026-12-16T08:37:48.7778280Z   DB_USER: reg_app
+verify	Install root dependencies	2026-12-16T08:37:48.7778471Z   DB_PASSWORD: RegApp_2026
+verify	Install root dependencies	2026-12-16T08:37:48.7778672Z   DB_NAME: online_registration
+verify	Install root dependencies	2026-12-16T08:37:48.7778881Z   CT_VARIANT: baseline
+verify	Install root dependencies	2026-12-16T08:37:48.7779067Z ##[endgroup]
+verify	Install root dependencies	2026-12-16T08:37:50.0108039Z npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+verify	Install root dependencies	2026-12-16T08:37:50.0339587Z 
+verify	Install root dependencies	2026-12-16T08:37:50.0340804Z added 98 packages, and audited 99 packages in 1s
+verify	Install root dependencies	2026-12-16T08:37:50.0341482Z 
+verify	Install root dependencies	2026-12-16T08:37:50.0341894Z 26 packages are looking for funding
+verify	Install root dependencies	2026-12-16T08:37:50.0342494Z   run `npm fund` for details
+verify	Install root dependencies	2026-12-16T08:37:50.0358980Z 
+verify	Install root dependencies	2026-12-16T08:37:50.0359763Z 1 critical severity vulnerability
+verify	Install root dependencies	2026-12-16T08:37:50.0360579Z 
+verify	Install root dependencies	2026-12-16T08:37:50.0361054Z To address all issues, run:
+verify	Install root dependencies	2026-12-16T08:37:50.0361588Z   npm audit fix
+verify	Install root dependencies	2026-12-16T08:37:50.0361941Z 
+verify	Install root dependencies	2026-12-16T08:37:50.0362274Z Run `npm audit` for details.
+verify	Install e2e dependencies	﻿2026-12-16T08:37:50.0753056Z ##[group]Run npm ci
+verify	Install e2e dependencies	2026-12-16T08:37:50.0753300Z ^[[36;1mnpm ci^[[0m
+verify	Install e2e dependencies	2026-12-16T08:37:50.0783828Z shell: /usr/bin/bash -e {0}
+verify	Install e2e dependencies	2026-12-16T08:37:50.0784068Z env:
+verify	Install e2e dependencies	2026-12-16T08:37:50.0784232Z   DB_HOST: 127.0.0.1
+verify	Install e2e dependencies	2026-12-16T08:37:50.0784416Z   DB_PORT: 3306
+verify	Install e2e dependencies	2026-12-16T08:37:50.0784587Z   DB_USER: reg_app
+verify	Install e2e dependencies	2026-12-16T08:37:50.0784772Z   DB_PASSWORD: RegApp_2026
+verify	Install e2e dependencies	2026-12-16T08:37:50.0784973Z   DB_NAME: online_registration
+verify	Install e2e dependencies	2026-12-16T08:37:50.0785171Z   CT_VARIANT: baseline
+verify	Install e2e dependencies	2026-12-16T08:37:50.0785353Z ##[endgroup]
+verify	Install e2e dependencies	2026-12-16T08:37:50.7308301Z 
+verify	Install e2e dependencies	2026-12-16T08:37:50.7309515Z added 6 packages, and audited 7 packages in 595ms
+verify	Install e2e dependencies	2026-12-16T08:37:50.7310128Z 
+verify	Install e2e dependencies	2026-12-16T08:37:50.7310550Z found 0 vulnerabilities
+verify	Install Chromium	﻿2026-12-16T08:37:50.7480886Z ##[group]Run npx playwright install --with-deps chromium
+verify	Install Chromium	2026-12-16T08:37:50.7481496Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+verify	Install Chromium	2026-12-16T08:37:50.7521431Z shell: /usr/bin/bash -e {0}
+verify	Install Chromium	2026-12-16T08:37:50.7521759Z env:
+verify	Install Chromium	2026-12-16T08:37:50.7521999Z   DB_HOST: 127.0.0.1
+verify	Install Chromium	2026-12-16T08:37:50.7522282Z   DB_PORT: 3306
+verify	Install Chromium	2026-12-16T08:37:50.7522538Z   DB_USER: reg_app
+verify	Install Chromium	2026-12-16T08:37:50.7522813Z   DB_PASSWORD: RegApp_2026
+verify	Install Chromium	2026-12-16T08:37:50.7523127Z   DB_NAME: online_registration
+verify	Install Chromium	2026-12-16T08:37:50.7523439Z   CT_VARIANT: baseline
+verify	Install Chromium	2026-12-16T08:37:50.7523718Z ##[endgroup]
+verify	Install Chromium	2026-12-16T08:37:51.4633410Z Installing dependencies...
+verify	Install Chromium	2026-12-16T08:37:51.4708829Z Switching to root user to install dependencies...
+verify	Install Chromium	2026-12-16T08:37:51.6399681Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+verify	Install Chromium	2026-12-16T08:37:51.7205476Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+verify	Install Chromium	2026-12-16T08:37:51.7596961Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+verify	Install Chromium	2026-12-16T08:37:51.7681212Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+verify	Install Chromium	2026-12-16T08:37:51.7851651Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+verify	Install Chromium	2026-12-16T08:37:51.7889283Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8190584Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [208 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8479095Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [992 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8508972Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+verify	Install Chromium	2026-12-16T08:37:51.8544661Z Get:17 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [222 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8699009Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [220 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8737711Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [488 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8749909Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [164 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8776829Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8801917Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8831382Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+verify	Install Chromium	2026-12-16T08:37:51.8848596Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+verify	Install Chromium	2026-12-16T08:37:51.8878175Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-backports/universe amd64v3 Packages [3144 B]
+verify	Install Chromium	2026-12-16T08:37:51.8908867Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [861 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9372609Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [187 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9389153Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [615 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9429095Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [124 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9448384Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [684 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9461669Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [142 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9468023Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+verify	Install Chromium	2026-12-16T08:37:51.9475440Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+verify	Install Chromium	2026-12-16T08:37:56.1492275Z Fetched 6255 kB in 1s (9863 kB/s)
+verify	Install Chromium	2026-12-16T08:37:56.8208538Z Reading package lists...
+verify	Install Chromium	2026-12-16T08:37:56.8453368Z Reading package lists...
+verify	Install Chromium	2026-12-16T08:37:57.0428702Z Building dependency tree...
+verify	Install Chromium	2026-12-16T08:37:57.0436293Z Reading state information...
+verify	Install Chromium	2026-12-16T08:37:57.0896525Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+verify	Install Chromium	2026-12-16T08:37:57.0897719Z libatk-bridge2.0-0t64 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0898709Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+verify	Install Chromium	2026-12-16T08:37:57.0915939Z libatk1.0-0t64 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0916694Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+verify	Install Chromium	2026-12-16T08:37:57.0917316Z libatspi2.0-0t64 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0918037Z libcairo2 is already the newest version (1.18.4-3).
+verify	Install Chromium	2026-12-16T08:37:57.0918600Z libcairo2 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0919198Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+verify	Install Chromium	2026-12-16T08:37:57.0920265Z libglib2.0-0t64 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0920865Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+verify	Install Chromium	2026-12-16T08:37:57.0921424Z libnspr4 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0922084Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+verify	Install Chromium	2026-12-16T08:37:57.0922633Z libnss3 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0923189Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+verify	Install Chromium	2026-12-16T08:37:57.0923742Z libx11-6 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0924274Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+verify	Install Chromium	2026-12-16T08:37:57.0924803Z libxcb1 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0925383Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+verify	Install Chromium	2026-12-16T08:37:57.0925971Z libxcomposite1 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0926522Z libxdamage1 is already the newest version (1:1.1.7-1).
+verify	Install Chromium	2026-12-16T08:37:57.0927066Z libxdamage1 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0927746Z libxext6 is already the newest version (2:1.3.4-1build3).
+verify	Install Chromium	2026-12-16T08:37:57.0928299Z libxext6 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0929034Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+verify	Install Chromium	2026-12-16T08:37:57.0929641Z libxfixes3 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0945039Z libxkbcommon0 is already the newest version (1.13.1-1).
+verify	Install Chromium	2026-12-16T08:37:57.0945688Z libxkbcommon0 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0946302Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+verify	Install Chromium	2026-12-16T08:37:57.0946874Z libxrandr2 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0947440Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+verify	Install Chromium	2026-12-16T08:37:57.0948300Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+verify	Install Chromium	2026-12-16T08:37:57.0949008Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+verify	Install Chromium	2026-12-16T08:37:57.0949613Z libfontconfig1 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0950258Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+verify	Install Chromium	2026-12-16T08:37:57.0950878Z libfreetype6 set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.0951491Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+verify	Install Chromium	2026-12-16T08:37:57.0952107Z fonts-liberation set to manually installed.
+verify	Install Chromium	2026-12-16T08:37:57.1621106Z Solving dependencies...
+verify	Install Chromium	2026-12-16T08:37:57.3187451Z The following additional packages will be installed:
+verify	Install Chromium	2026-12-16T08:37:57.3188658Z   dbus dbus-bin dbus-broker dbus-daemon dbus-session-bus-common
+verify	Install Chromium	2026-12-16T08:37:57.3189697Z   dbus-system-bus-common libasound2-data libdrm-amdgpu1 libdrm-common
+verify	Install Chromium	2026-12-16T08:37:57.3190852Z   libdrm-intel1 libgl1-mesa-dri libglx-mesa0 libpangocairo-1.0-0
+verify	Install Chromium	2026-12-16T08:37:57.3201076Z   libpangoft2-1.0-0 mesa-libgallium xfonts-encodings xfonts-utils
+verify	Install Chromium	2026-12-16T08:37:57.3210696Z Recommended packages:
+verify	Install Chromium	2026-12-16T08:37:57.3211196Z   fonts-ipafont-mincho fonts-tlwg-loma
+verify	Install Chromium	2026-12-16T08:37:57.3627932Z The following NEW packages will be installed:
+verify	Install Chromium	2026-12-16T08:37:57.3628974Z   dbus-broker fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf
+verify	Install Chromium	2026-12-16T08:37:57.3638606Z   fonts-unifont fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings
+verify	Install Chromium	2026-12-16T08:37:57.3639281Z   xfonts-scalable xfonts-utils
+verify	Install Chromium	2026-12-16T08:37:57.3642789Z The following packages will be upgraded:
+verify	Install Chromium	2026-12-16T08:37:57.3644233Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+verify	Install Chromium	2026-12-16T08:37:57.3645123Z   libasound2-data libasound2t64 libcups2t64 libdbus-1-3 libdrm-amdgpu1
+verify	Install Chromium	2026-12-16T08:37:57.3646067Z   libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0
+verify	Install Chromium	2026-12-16T08:37:57.3651347Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 mesa-libgallium
+verify	Install Chromium	2026-12-16T08:37:57.3875158Z 20 upgraded, 10 newly installed, 0 to remove and 206 not upgraded.
+verify	Install Chromium	2026-12-16T08:37:57.3885610Z Need to get 36.3 MB of archives.
+verify	Install Chromium	2026-12-16T08:37:57.3898493Z After this operation, 84.9 MB of additional disk space will be used.
+verify	Install Chromium	2026-12-16T08:37:57.3899306Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+verify	Install Chromium	2026-12-16T08:37:57.4241479Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+verify	Install Chromium	2026-12-16T08:37:57.5922272Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-session-bus-common all 1.16.2-2ubuntu4.1 [49.7 kB]
+verify	Install Chromium	2026-12-16T08:37:57.5946575Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-daemon amd64 1.16.2-2ubuntu4.1 [120 kB]
+verify	Install Chromium	2026-12-16T08:37:57.5999663Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-bin amd64 1.16.2-2ubuntu4.1 [40.1 kB]
+verify	Install Chromium	2026-12-16T08:37:57.6019307Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-system-bus-common all 1.16.2-2ubuntu4.1 [51.1 kB]
+verify	Install Chromium	2026-12-16T08:37:57.6038753Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus amd64 1.16.2-2ubuntu4.1 [24.2 kB]
+verify	Install Chromium	2026-12-16T08:37:57.6052384Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdbus-1-3 amd64 1.16.2-2ubuntu4.1 [181 kB]
+verify	Install Chromium	2026-12-16T08:37:57.6120244Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+verify	Install Chromium	2026-12-16T08:37:57.6130951Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+verify	Install Chromium	2026-12-16T08:37:57.6152735Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 dbus-broker amd64 37-5 [155 kB]
+verify	Install Chromium	2026-12-16T08:37:57.6217656Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+verify	Install Chromium	2026-12-16T08:37:57.8004284Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+verify	Install Chromium	2026-12-16T08:37:57.8041786Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+verify	Install Chromium	2026-12-16T08:37:57.9129448Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+verify	Install Chromium	2026-12-16T08:37:58.1109212Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+verify	Install Chromium	2026-12-16T08:37:58.1391468Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+verify	Install Chromium	2026-12-16T08:37:58.1402948Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libcups2t64 amd64 2.4.16-1ubuntu1.6 [272 kB]
+verify	Install Chromium	2026-12-16T08:37:58.1479250Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+verify	Install Chromium	2026-12-16T08:37:58.1924654Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+verify	Install Chromium	2026-12-16T08:37:58.2262642Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+verify	Install Chromium	2026-12-16T08:37:58.2296729Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+verify	Install Chromium	2026-12-16T08:37:58.2355403Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+verify	Install Chromium	2026-12-16T08:37:58.2417344Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+verify	Install Chromium	2026-12-16T08:37:58.8347143Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+verify	Install Chromium	2026-12-16T08:37:58.8802806Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+verify	Install Chromium	2026-12-16T08:37:58.9513515Z Get:27 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+verify	Install Chromium	2026-12-16T08:37:58.9929268Z Get:28 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+verify	Install Chromium	2026-12-16T08:37:59.0239145Z Get:29 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+verify	Install Chromium	2026-12-16T08:37:59.0532162Z Get:30 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+verify	Install Chromium	2026-12-16T08:37:59.1642510Z Get:31 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+verify	Install Chromium	2026-12-16T08:37:59.7627426Z Fetched 36.3 MB in 2s (20.0 MB/s)
+verify	Install Chromium	2026-12-16T08:37:59.8117092Z Selecting previously unselected package fonts-ipafont-gothic.
+verify	Install Chromium	2026-12-16T08:37:59.8328839Z (Reading database ... 
+verify	Install Chromium	2026-12-16T08:37:59.8329537Z (Reading database ... 5%
+verify	Install Chromium	2026-12-16T08:37:59.8330255Z (Reading database ... 10%
+verify	Install Chromium	2026-12-16T08:37:59.8330845Z (Reading database ... 15%
+verify	Install Chromium	2026-12-16T08:37:59.8331182Z (Reading database ... 20%
+verify	Install Chromium	2026-12-16T08:37:59.8332286Z (Reading database ... 25%
+verify	Install Chromium	2026-12-16T08:37:59.8332611Z (Reading database ... 30%
+verify	Install Chromium	2026-12-16T08:37:59.8332912Z (Reading database ... 35%
+verify	Install Chromium	2026-12-16T08:37:59.8335216Z (Reading database ... 40%
+verify	Install Chromium	2026-12-16T08:37:59.8335535Z (Reading database ... 45%
+verify	Install Chromium	2026-12-16T08:37:59.8335830Z (Reading database ... 50%
+verify	Install Chromium	2026-12-16T08:37:59.8706814Z (Reading database ... 55%
+verify	Install Chromium	2026-12-16T08:37:59.9421333Z (Reading database ... 60%
+verify	Install Chromium	2026-12-16T08:37:59.9654873Z (Reading database ... 65%
+verify	Install Chromium	2026-12-16T08:37:59.9899649Z (Reading database ... 70%
+verify	Install Chromium	2026-12-16T08:38:00.0259223Z (Reading database ... 75%
+verify	Install Chromium	2026-12-16T08:38:00.1873669Z (Reading database ... 80%
+verify	Install Chromium	2026-12-16T08:38:00.3393627Z (Reading database ... 85%
+verify	Install Chromium	2026-12-16T08:38:00.5328786Z (Reading database ... 90%
+verify	Install Chromium	2026-12-16T08:38:00.6879188Z (Reading database ... 95%
+verify	Install Chromium	2026-12-16T08:38:00.6879911Z (Reading database ... 100%
+verify	Install Chromium	2026-12-16T08:38:00.6880821Z (Reading database ... 214387 files and directories currently installed.)
+verify	Install Chromium	2026-12-16T08:38:00.6918097Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:00.7108785Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+verify	Install Chromium	2026-12-16T08:38:00.8819690Z Preparing to unpack .../01-dbus-session-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:00.8859050Z Unpacking dbus-session-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+verify	Install Chromium	2026-12-16T08:38:00.9239822Z Preparing to unpack .../02-dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:00.9273898Z Unpacking dbus-daemon (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+verify	Install Chromium	2026-12-16T08:38:00.9799866Z Preparing to unpack .../03-dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:00.9818420Z Unpacking dbus-bin (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+verify	Install Chromium	2026-12-16T08:38:01.0227309Z Preparing to unpack .../04-dbus-system-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.0245304Z Unpacking dbus-system-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+verify	Install Chromium	2026-12-16T08:38:01.0638065Z Preparing to unpack .../05-dbus_1.16.2-2ubuntu4.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.0717095Z Unpacking dbus (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+verify	Install Chromium	2026-12-16T08:38:01.1163526Z Preparing to unpack .../06-libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.1192292Z Unpacking libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+verify	Install Chromium	2026-12-16T08:38:01.1596760Z Preparing to unpack .../07-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.1723402Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Install Chromium	2026-12-16T08:38:01.2073331Z Preparing to unpack .../08-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.2110741Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Install Chromium	2026-12-16T08:38:01.2349025Z Selecting previously unselected package dbus-broker.
+verify	Install Chromium	2026-12-16T08:38:01.2478935Z Preparing to unpack .../09-dbus-broker_37-5_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.2484973Z Unpacking dbus-broker (37-5) ...
+verify	Install Chromium	2026-12-16T08:38:01.2753603Z Selecting previously unselected package fonts-freefont-ttf.
+verify	Install Chromium	2026-12-16T08:38:01.2882864Z Preparing to unpack .../10-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.2898309Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+verify	Install Chromium	2026-12-16T08:38:01.4903823Z Selecting previously unselected package fonts-tlwg-loma-otf.
+verify	Install Chromium	2026-12-16T08:38:01.5034018Z Preparing to unpack .../11-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.5048393Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+verify	Install Chromium	2026-12-16T08:38:01.5281498Z Selecting previously unselected package fonts-unifont.
+verify	Install Chromium	2026-12-16T08:38:01.5409809Z Preparing to unpack .../12-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.5416145Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+verify	Install Chromium	2026-12-16T08:38:01.8959005Z Selecting previously unselected package fonts-wqy-zenhei.
+verify	Install Chromium	2026-12-16T08:38:01.9074268Z Preparing to unpack .../13-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:01.9212259Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+verify	Install Chromium	2026-12-16T08:38:02.1838562Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.1875916Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+verify	Install Chromium	2026-12-16T08:38:02.2360462Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.2644470Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+verify	Install Chromium	2026-12-16T08:38:02.3790311Z Preparing to unpack .../16-libcups2t64_2.4.16-1ubuntu1.6_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.3818582Z Unpacking libcups2t64:amd64 (2.4.16-1ubuntu1.6) over (2.4.16-1ubuntu1.3) ...
+verify	Install Chromium	2026-12-16T08:38:02.5902844Z Preparing to unpack .../17-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.5938706Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Install Chromium	2026-12-16T08:38:02.6303817Z Preparing to unpack .../18-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.6323598Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Install Chromium	2026-12-16T08:38:02.6908110Z Preparing to unpack .../19-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.7103314Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Install Chromium	2026-12-16T08:38:02.7593778Z Preparing to unpack .../20-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.7615416Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Install Chromium	2026-12-16T08:38:02.8126226Z Preparing to unpack .../21-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.8673822Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Install Chromium	2026-12-16T08:38:02.9146023Z Preparing to unpack .../22-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:02.9165908Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Install Chromium	2026-12-16T08:38:03.6829409Z Preparing to unpack .../23-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.6850625Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+verify	Install Chromium	2026-12-16T08:38:03.7245858Z Preparing to unpack .../24-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.7266965Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+verify	Install Chromium	2026-12-16T08:38:03.7720788Z Preparing to unpack .../25-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.7748481Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+verify	Install Chromium	2026-12-16T08:38:03.8078994Z Selecting previously unselected package xfonts-encodings.
+verify	Install Chromium	2026-12-16T08:38:03.8207401Z Preparing to unpack .../26-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.8214243Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+verify	Install Chromium	2026-12-16T08:38:03.8579061Z Selecting previously unselected package xfonts-utils.
+verify	Install Chromium	2026-12-16T08:38:03.8699586Z Preparing to unpack .../27-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.8723108Z Unpacking xfonts-utils (1:7.7+7build1) ...
+verify	Install Chromium	2026-12-16T08:38:03.9081058Z Selecting previously unselected package xfonts-cyrillic.
+verify	Install Chromium	2026-12-16T08:38:03.9212016Z Preparing to unpack .../28-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.9219207Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+verify	Install Chromium	2026-12-16T08:38:03.9533804Z Selecting previously unselected package xfonts-scalable.
+verify	Install Chromium	2026-12-16T08:38:03.9668398Z Preparing to unpack .../29-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+verify	Install Chromium	2026-12-16T08:38:03.9676278Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0416284Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0457819Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0601984Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0616351Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+verify	Install Chromium	2026-12-16T08:38:04.0631865Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+verify	Install Chromium	2026-12-16T08:38:04.0651208Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0683029Z Setting up libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0699224Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+verify	Install Chromium	2026-12-16T08:38:04.0714741Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0775363Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+verify	Install Chromium	2026-12-16T08:38:04.0791094Z Setting up dbus-session-bus-common (1.16.2-2ubuntu4.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0811161Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0826955Z Setting up dbus-system-bus-common (1.16.2-2ubuntu4.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0892053Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0907383Z Setting up libcups2t64:amd64 (2.4.16-1ubuntu1.6) ...
+verify	Install Chromium	2026-12-16T08:38:04.0924457Z Setting up dbus-bin (1.16.2-2ubuntu4.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0940881Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0957472Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.0976747Z Setting up dbus-daemon (1.16.2-2ubuntu4.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.1073628Z Setting up xfonts-utils (1:7.7+7build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.1148845Z Setting up dbus (1.16.2-2ubuntu4.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.1303063Z A reboot is required to replace the running dbus-daemon.
+verify	Install Chromium	2026-12-16T08:38:04.1304315Z Please reboot the system when convenient.
+verify	Install Chromium	2026-12-16T08:38:04.4816141Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.4832404Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.5269813Z Setting up dbus-broker (37-5) ...
+verify	Install Chromium	2026-12-16T08:38:04.5343400Z Replacing the running dbus-daemon with dbus-broker requires a reboot:
+verify	Install Chromium	2026-12-16T08:38:04.5348463Z please reboot the system when convenient.
+verify	Install Chromium	2026-12-16T08:38:04.6313908Z Created symlink '/etc/systemd/user/dbus.service' → '/usr/lib/systemd/user/dbus-broker.service'.
+verify	Install Chromium	2026-12-16T08:38:04.6315089Z 
+verify	Install Chromium	2026-12-16T08:38:04.7187386Z Created symlink '/etc/systemd/system/dbus.service' → '/usr/lib/systemd/system/dbus-broker.service'.
+verify	Install Chromium	2026-12-16T08:38:04.7188203Z 
+verify	Install Chromium	2026-12-16T08:38:04.7235193Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7665223Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7681429Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7702429Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7718270Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7733953Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7820984Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.7843788Z Processing triggers for systemd (259.9-0ubuntu0.1) ...
+verify	Install Chromium	2026-12-16T08:38:04.8237838Z Processing triggers for man-db (2.13.1-1build1) ...
+verify	Install Chromium	2026-12-16T08:38:04.8265733Z Not building database; man-db/auto-update is not 'true'.
+verify	Install Chromium	2026-12-16T08:38:04.8279590Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+verify	Install Chromium	2026-12-16T08:38:04.8973927Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+verify	Install Chromium	2026-12-16T08:38:05.7181184Z 
+verify	Install Chromium	2026-12-16T08:38:05.7182254Z Running kernel seems to be up-to-date.
+verify	Install Chromium	2026-12-16T08:38:05.7182800Z 
+verify	Install Chromium	2026-12-16T08:38:05.7183056Z Restarting services...
+verify	Install Chromium	2026-12-16T08:38:05.7418361Z 
+verify	Install Chromium	2026-12-16T08:38:05.7419961Z Service restarts being deferred:
+verify	Install Chromium	2026-12-16T08:38:05.7438825Z  /etc/needrestart/restart.d/dbus.service
+verify	Install Chromium	2026-12-16T08:38:05.7448506Z  systemctl restart hosted-compute-agent.service
+verify	Install Chromium	2026-12-16T08:38:05.7449176Z  systemctl restart networkd-dispatcher.service
+verify	Install Chromium	2026-12-16T08:38:05.7449735Z 
+verify	Install Chromium	2026-12-16T08:38:05.7450139Z No containers need to be restarted.
+verify	Install Chromium	2026-12-16T08:38:05.7450521Z 
+verify	Install Chromium	2026-12-16T08:38:05.7450915Z No user sessions are running outdated binaries.
+verify	Install Chromium	2026-12-16T08:38:05.7451384Z 
+verify	Install Chromium	2026-12-16T08:38:05.7451919Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+verify	Install Chromium	2026-12-16T08:38:06.9219394Z Downloading Chrome for Testing 156.0.8078.4 (playwright chromium v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-linux64.zip
+verify	Install Chromium	2026-12-16T08:38:07.3057761Z |                                                                                |   0% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.4964046Z |■■■■■■■■                                                                        |  10% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.5995566Z |■■■■■■■■■■■■■■■■                                                                |  20% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.7049680Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.7937182Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.8674692Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.9372507Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:07.9986571Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:08.0629831Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:08.1213597Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:08.1875156Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 191.1 MiB
+verify	Install Chromium	2026-12-16T08:38:10.5145390Z Chrome for Testing 156.0.8078.4 (playwright chromium v1248) downloaded to /home/runner/.cache/ms-playwright/chromium-1248
+verify	Install Chromium	2026-12-16T08:38:10.5153248Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+verify	Install Chromium	2026-12-16T08:38:10.8910583Z |                                                                                |   0% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9046461Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9080627Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9117245Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9150140Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9160295Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9180668Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9200975Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9220717Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9224913Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9249511Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+verify	Install Chromium	2026-12-16T08:38:10.9869444Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+verify	Install Chromium	2026-12-16T08:38:10.9873329Z Downloading Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-headless-shell-linux64.zip
+verify	Install Chromium	2026-12-16T08:38:11.3729262Z |                                                                                |   0% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:11.6027026Z |■■■■■■■■                                                                        |  10% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:11.7725235Z |■■■■■■■■■■■■■■■■                                                                |  20% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:11.9427752Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:11.9931799Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:12.0395881Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:12.0886466Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:12.1301242Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:12.1709808Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:12.2136928Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:12.2503440Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 120 MiB
+verify	Install Chromium	2026-12-16T08:38:13.9829279Z Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1248
+verify	Initialize database	﻿2026-12-16T08:38:14.1007287Z ##[group]Run npm run init-db
+verify	Initialize database	2026-12-16T08:38:14.1007809Z ^[[36;1mnpm run init-db^[[0m
+verify	Initialize database	2026-12-16T08:38:14.1063183Z shell: /usr/bin/bash -e {0}
+verify	Initialize database	2026-12-16T08:38:14.1063525Z env:
+verify	Initialize database	2026-12-16T08:38:14.1063773Z   DB_HOST: 127.0.0.1
+verify	Initialize database	2026-12-16T08:38:14.1064048Z   DB_PORT: 3306
+verify	Initialize database	2026-12-16T08:38:14.1064305Z   DB_USER: reg_app
+verify	Initialize database	2026-12-16T08:38:14.1064577Z   DB_PASSWORD: RegApp_2026
+verify	Initialize database	2026-12-16T08:38:14.1064889Z   DB_NAME: online_registration
+verify	Initialize database	2026-12-16T08:38:14.1065213Z   CT_VARIANT: baseline
+verify	Initialize database	2026-12-16T08:38:14.1065490Z ##[endgroup]
+verify	Initialize database	2026-12-16T08:38:14.5018016Z 
+verify	Initialize database	2026-12-16T08:38:14.5038521Z > online-registration-system@2.3.0 init-db
+verify	Initialize database	2026-12-16T08:38:14.5058166Z > node db/init.js
+verify	Initialize database	2026-12-16T08:38:14.5058459Z 
+verify	Initialize database	2026-12-16T08:38:14.6261581Z [init] 正在重建数据库结构…
+verify	Initialize database	2026-12-16T08:38:15.4297062Z [init] 正在写入初始数据…
+verify	Initialize database	2026-12-16T08:38:15.9303354Z [init] 完成： {"users":42,"courses":8,"classes":12,"enrollments":98}
+verify	Initialize database	2026-12-16T08:38:15.9336969Z [init] 演示账号：student001 / 123456；教师：teacher001 / 123456；管理员：admin / admin123
+verify	Run continuous testing verify and gate	﻿2026-12-16T08:38:15.9580892Z ##[group]Run node continuous-testing/scripts/ct-verify.mjs
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9581470Z ^[[36;1mnode continuous-testing/scripts/ct-verify.mjs^[[0m
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9621141Z shell: /usr/bin/bash -e {0}
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9621467Z env:
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9621710Z   DB_HOST: 127.0.0.1
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9621990Z   DB_PORT: 3306
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9622250Z   DB_USER: reg_app
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9622517Z   DB_PASSWORD: RegApp_2026
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9622835Z   DB_NAME: online_registration
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9623158Z   CT_VARIANT: baseline
+verify	Run continuous testing verify and gate	2026-12-16T08:38:15.9623434Z ##[endgroup]
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1113189Z {
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1113820Z   "pass": true,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1114959Z   "scope": "自动化门禁，不代替人工缺陷与风险审核",
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1120204Z   "total": 9,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1120806Z   "planned": 9,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1134106Z   "required": 9,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1135508Z   "firstPass": 9,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1135798Z   "firstPassRate": 1,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1136064Z   "failed": 0,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1136377Z   "skipped": 0,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1136626Z   "flaky": 0,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1136883Z   "globalErrors": 0,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1137145Z   "reasons": []
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1137386Z }
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.1137703Z 
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3098255Z {
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3098845Z   "variant": "baseline",
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3099469Z   "unitPass": true,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3099951Z   "typecheckPass": true,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3100388Z   "playwrightExit": 0,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3100815Z   "gateExit": 0,
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3101230Z   "pass": true
+verify	Run continuous testing verify and gate	2026-12-16T08:38:28.3101628Z }
+verify	Preserve evidence even after failures	﻿2026-12-16T08:38:28.4042580Z ##[group]Run actions/upload-artifact@v4
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4042844Z with:
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4043031Z   name: continuous-testing-evidence
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4043354Z   path: continuous-testing/reports/
+verify	Preserve evidence even after failures	e2e/test-results/
+verify	Preserve evidence even after failures	e2e/playwright-report/
+verify	Preserve evidence even after failures	
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4043699Z   retention-days: 14
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4043897Z   if-no-files-found: warn
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4044092Z   compression-level: 6
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4044276Z   overwrite: false
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4044458Z   include-hidden-files: false
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4045004Z env:
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4045240Z   DB_HOST: 127.0.0.1
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4045420Z   DB_PORT: 3306
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4045592Z   DB_USER: reg_app
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4045772Z   DB_PASSWORD: RegApp_2026
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4045972Z   DB_NAME: online_registration
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4046173Z   CT_VARIANT: baseline
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.4046352Z ##[endgroup]
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5602303Z (node:3885) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5603877Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5766616Z Multiple search paths detected. Calculating the least common ancestor of all paths
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5770977Z The least common ancestor is /home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing. This will be the root directory of the artifact
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5772472Z With the provided path, there will be 8 files uploaded
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5773517Z Artifact name is valid!
+verify	Preserve evidence even after failures	2026-12-16T08:38:28.5774129Z Root directory input is valid!
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.0471663Z Beginning upload of artifact content to blob storage
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.2858338Z (node:3885) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.3555518Z Uploaded bytes 223198
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.3778231Z Finished uploading artifact content to blob storage!
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.3779168Z SHA256 digest of uploaded artifact zip is f79834c6e48a46268660fb9ec1637dee55813a3c095ac1fe4c465b9e31d3e051
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.3781718Z Finalizing artifact upload
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.7240990Z Artifact continuous-testing-evidence.zip successfully finalized. Artifact ID 16977994658
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.7242316Z Artifact continuous-testing-evidence has been successfully uploaded! Final size is 223198 bytes. Artifact ID is 16977994658
+verify	Preserve evidence even after failures	2026-12-16T08:38:29.7243766Z Artifact download URL: https://github.com/huyuner/online-registration-continuous-testing/actions/runs/49755080617/artifacts/16977994658
+verify	Post Run actions/setup-node@v4	﻿2026-12-16T08:38:29.7419151Z Post job cleanup.
+verify	Post Run actions/setup-node@v4	2026-12-16T08:38:29.8485558Z (node:3897) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Post Run actions/setup-node@v4	2026-12-16T08:38:29.8487340Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Post Run actions/setup-node@v4	2026-12-16T08:38:29.8489445Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-89a6e46c9baf6913e312dde96e67615b2ae16c818c64798fb2c88e9cf9ffb278, not saving cache.
+verify	Post Run actions/checkout@v4	﻿2026-12-16T08:38:29.8615263Z Post job cleanup.
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9477054Z [command]/usr/bin/git version
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9578722Z git version 2.56.1
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9674878Z Temporarily overriding HOME='/home/runner/work/_temp/366df625-177f-49e9-91f9-be5f87e22e11' before making global git config changes
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9676109Z Adding repository directory to the temporary git global config as a safe directory
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9677709Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/online-registration-continuous-testing/online-registration-continuous-testing
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9807336Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:29.9900314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:30.0698804Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:30.0749014Z http.https://github.com/.extraheader
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:30.0816073Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:30.0922803Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:30.1299855Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Post Run actions/checkout@v4	2026-12-16T08:38:30.1365547Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Stop containers	﻿2026-12-16T08:38:30.1892027Z Print service container logs: b4f613f2e94b4fc48b82b40e05f65766_mysql80_2ea530
+verify	Stop containers	2026-12-16T08:38:30.1895622Z ##[command]/usr/bin/docker logs --details 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Stop containers	2026-12-16T08:38:30.2048725Z  2026-12-16T08:37:32.345580Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+verify	Stop containers	2026-12-16T08:38:30.2050405Z  2026-12-16 08:37:31+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+verify	Stop containers	2026-12-16T08:38:30.2051343Z  2026-12-16T08:37:32.345659Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.0.46) initializing of server in progress as process 79
+verify	Stop containers	2026-12-16T08:38:30.2052223Z  2026-12-16T08:37:32.350009Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+verify	Stop containers	2026-12-16T08:38:30.2052915Z  2026-12-16T08:37:33.237228Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+verify	Stop containers	2026-12-16T08:38:30.2053929Z  2026-12-16T08:37:34.170716Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+verify	Stop containers	2026-12-16T08:38:30.2055402Z  2026-12-16T08:37:36.723807Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+verify	Stop containers	2026-12-16T08:38:30.2056559Z  2026-12-16T08:37:36.725088Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 121
+verify	Stop containers	2026-12-16T08:38:30.2057314Z  2026-12-16T08:37:36.741318Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+verify	Stop containers	2026-12-16T08:38:30.2058064Z  2026-12-16T08:37:37.040100Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+verify	Stop containers	2026-12-16T08:38:30.2058750Z  2026-12-16T08:37:37.214855Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+verify	Stop containers	2026-12-16T08:38:30.2060151Z  2026-12-16T08:37:37.214889Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+verify	Stop containers	2026-12-16T08:38:30.2061627Z  2026-12-16T08:37:37.216333Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+verify	Stop containers	2026-12-16T08:38:30.2062937Z  2026-12-16T08:37:37.226916Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+verify	Stop containers	2026-12-16T08:38:30.2064178Z  2026-12-16T08:37:37.227024Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+verify	Stop containers	2026-12-16T08:38:30.2065277Z  Warning: Unable to load '/usr/share/zoneinfo/iso3166.tab' as time zone. Skipping it.
+verify	Stop containers	2026-12-16T08:38:30.2065963Z  Warning: Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it.
+verify	Stop containers	2026-12-16T08:38:30.2066650Z  Warning: Unable to load '/usr/share/zoneinfo/leapseconds' as time zone. Skipping it.
+verify	Stop containers	2026-12-16T08:38:30.2067292Z  Warning: Unable to load '/usr/share/zoneinfo/tzdata.zi' as time zone. Skipping it.
+verify	Stop containers	2026-12-16T08:38:30.2068085Z  Warning: Unable to load '/usr/share/zoneinfo/zone.tab' as time zone. Skipping it.
+verify	Stop containers	2026-12-16T08:38:30.2068739Z  Warning: Unable to load '/usr/share/zoneinfo/zone1970.tab' as time zone. Skipping it.
+verify	Stop containers	2026-12-16T08:38:30.2069579Z  2026-12-16T08:37:38.638684Z 13 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.46).
+verify	Stop containers	2026-12-16T08:38:30.2070661Z  2026-12-16T08:37:39.869490Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
+verify	Stop containers	2026-12-16T08:38:30.2071991Z  2026-12-16T08:37:40.860080Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+verify	Stop containers	2026-12-16T08:38:30.2073034Z  2026-12-16T08:37:40.861427Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+verify	Stop containers	2026-12-16T08:38:30.2074009Z  2026-12-16T08:37:40.865892Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+verify	Stop containers	2026-12-16T08:38:30.2074595Z  2026-12-16T08:37:41.030139Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+verify	Stop containers	2026-12-16T08:38:30.2075439Z  2026-12-16T08:37:41.124261Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+verify	Stop containers	2026-12-16T08:38:30.2076416Z  2026-12-16T08:37:41.124297Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+verify	Stop containers	2026-12-16T08:38:30.2078342Z  2026-12-16T08:37:41.125701Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+verify	Stop containers	2026-12-16T08:38:30.2079755Z  2026-12-16T08:37:41.138562Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+verify	Stop containers	2026-12-16T08:38:30.2081107Z  2026-12-16T08:37:41.138622Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+verify	Stop containers	2026-12-16T08:38:30.2082081Z  2026-12-16 08:37:32+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+verify	Stop containers	2026-12-16T08:38:30.2082730Z  2026-12-16 08:37:32+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+verify	Stop containers	2026-12-16T08:38:30.2083329Z  2026-12-16 08:37:32+00:00 [Note] [Entrypoint]: Initializing database files
+verify	Stop containers	2026-12-16T08:38:30.2083875Z  2026-12-16 08:37:36+00:00 [Note] [Entrypoint]: Database files initialized
+verify	Stop containers	2026-12-16T08:38:30.2084398Z  2026-12-16 08:37:36+00:00 [Note] [Entrypoint]: Starting temporary server
+verify	Stop containers	2026-12-16T08:38:30.2084917Z  2026-12-16 08:37:37+00:00 [Note] [Entrypoint]: Temporary server started.
+verify	Stop containers	2026-12-16T08:38:30.2085416Z  '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+verify	Stop containers	2026-12-16T08:38:30.2085977Z  2026-12-16 08:37:38+00:00 [Note] [Entrypoint]: Creating database online_registration
+verify	Stop containers	2026-12-16T08:38:30.2086531Z  2026-12-16 08:37:38+00:00 [Note] [Entrypoint]: Creating user reg_app
+verify	Stop containers	2026-12-16T08:38:30.2086937Z  2026-12-16 08:37:38+00:00 [Note] [Entrypoint]: Giving user reg_app access to schema online_registration
+verify	Stop containers	2026-12-16T08:38:30.2087284Z  
+verify	Stop containers	2026-12-16T08:38:30.2087721Z  2026-12-16 08:37:38+00:00 [Note] [Entrypoint]: Stopping temporary server
+verify	Stop containers	2026-12-16T08:38:30.2088105Z  2026-12-16 08:37:40+00:00 [Note] [Entrypoint]: Temporary server stopped
+verify	Stop containers	2026-12-16T08:38:30.2088391Z  
+verify	Stop containers	2026-12-16T08:38:30.2088673Z  2026-12-16 08:37:40+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+verify	Stop containers	2026-12-16T08:38:30.2089004Z  
+verify	Stop containers	2026-12-16T08:38:30.2094933Z Stop and remove container: b4f613f2e94b4fc48b82b40e05f65766_mysql80_2ea530
+verify	Stop containers	2026-12-16T08:38:30.2099574Z ##[command]/usr/bin/docker rm --force 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Stop containers	2026-12-16T08:38:32.6802320Z 078fa28bfa1124a068fe4c86bbe1c83eb0ab29299fe8703fa9aee29d1df7f82d
+verify	Stop containers	2026-12-16T08:38:32.6835243Z Remove container network: github_network_f3d3c0da52a24f3f9fa1f14a4f779423
+verify	Stop containers	2026-12-16T08:38:32.6839313Z ##[command]/usr/bin/docker network rm github_network_f3d3c0da52a24f3f9fa1f14a4f779423
+verify	Stop containers	2026-12-16T08:38:32.7457400Z github_network_f3d3c0da52a24f3f9fa1f14a4f779423
+verify	Complete job	﻿2026-12-16T08:38:32.7559874Z Cleaning up orphan processes
+verify	Complete job	2026-12-16T08:38:32.7909474Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
