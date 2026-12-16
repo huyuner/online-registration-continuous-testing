@@ -3,10 +3,10 @@ setlocal
 chcp 65001 >nul
 cd /d "%~dp0"
 set PERF_MODE=1
-title 在线培训报名系统 V2.2.0
+title 在线培训报名系统 V2.3.0
 
 echo ==================================================
-echo    在线培训报名系统 V2.2.0
+echo    在线培训报名系统 V2.3.0
 echo    Node.js + MySQL + 学生端 / 管理员端
 echo    性能测试页：http://127.0.0.1:3000/perf.html
 echo    关闭本窗口即可停止服务
